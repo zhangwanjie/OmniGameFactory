@@ -1,0 +1,18 @@
+{
+  "engine_version": "3.90.0",
+  "strategy": "api-grounded-v1",
+  "facts": [
+    "physics.add.existing(gameObject) returns that GameObject, NOT its Body. Access the attached physics Body via gameObject.body.",
+    "For a plain Rectangle or other non-Arcade GameObject, call velocity, bounce and world-bound methods on object.body after enabling physics. A Rectangle does not gain Arcade Sprite convenience methods.",
+    "Body supports setVelocity, setBounce and setCollideWorldBounds. Keep player, cells, patrols and exit as actual GameObjects with enabled bodies; enable physics on each interactive object.",
+    "A Sprite is not a Container and has no child add method. Rectangle colors use setFillStyle. Sprite texture keys must exist before sprite creation; procedural Rectangles require no texture.",
+    "Collider arguments must be supported physics objects or groups. Phaser.Geom.Rectangle is geometry, not a physics obstacle. Use physical static objects for blocking obstacles and overlap for non-blocking pickups, hazards and exits.",
+    "Scene restart reuses the scene instance. Initialize every round state in init or create, including won=false, gameOver=false, health, counters, arrays, lock and invulnerability. Constructor-only initialization does not reset a restarted round."
+  ],
+  "sources": [
+    "https://docs.phaser.io/api-documentation/3.90.0/class/physics-arcade-factory",
+    "https://docs.phaser.io/api-documentation/3.90.0/class/physics-arcade-body",
+    "https://docs.phaser.io/api-documentation/3.90.0/class/gameobjects-rectangle",
+    "https://docs.phaser.io/phaser/concepts/scenes"
+  ]
+}

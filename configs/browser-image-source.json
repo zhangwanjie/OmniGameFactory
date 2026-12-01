@@ -1,0 +1,6 @@
+{
+  "playwright": "1.64.1",
+  "architecture": "arm64",
+  "registry_reference": "mcr.microsoft.com/playwright@sha256:f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197",
+  "source_tag": "mcr.microsoft.com/playwright:v1.64.1-noble"
+}

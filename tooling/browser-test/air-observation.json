@@ -1,0 +1,8 @@
+{
+  "schema_version": "aircraft-observation-1",
+  "unit": "world_pixels",
+  "world": {"width": 960, "height": 640},
+  "center": {"metric": "player.x", "meaning": "GameObject center, never its physical right edge", "right_limit": 942},
+  "right_edge": {"metric": "player.body_bounds.right", "meaning": "actual dynamic Arcade Body edge", "target": 960, "tolerance": 2},
+  "scope": "initialization, horizontal input, opposing input, release and physical boundary; no restart or destruction scenario"
+}

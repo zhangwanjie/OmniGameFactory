@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ogf:phase340:genre-registry-1.0.0",
+  "title": "genre-registry-1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "registry_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+    },
+    "date": {
+      "type": "string",
+      "minLength": 1
+    },
+    "design_only": {
+      "const": true
+    },
+    "genres": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "genre_id": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gameplay_characteristics": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "availability_status": {
+            "enum": [
+              "existing_verified",
+              "existing_unverified",
+              "planned",
+              "unsupported"
+            ]
+          },
+          "verification_level": {
+            "enum": [
+              "internal_experiment",
+              "none"
+            ]
+          },
+          "production_enabled": {
+            "const": false
+          },
+          "template_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "template_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "questionnaire_id": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+          },
+          "capability_manifest_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "supported_features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "configurable_parameters": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "asset_slots": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "prohibited_customizations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "validation_profile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "regression_test_profile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "current_development_state": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "genre_id",
+          "name",
+          "description",
+          "gameplay_characteristics",
+          "availability_status",
+          "verification_level",
+          "production_enabled",
+          "template_id",
+          "template_version",
+          "questionnaire_id",
+          "capability_manifest_ref",
+          "supported_features",
+          "configurable_parameters",
+          "asset_slots",
+          "prohibited_customizations",
+          "validation_profile",
+          "regression_test_profile",
+          "asset_requirements",
+          "current_development_state"
+        ]
+      },
+      "minItems": 6,
+      "maxItems": 6
+    }
+  },
+  "required": [
+    "schema_version",
+    "registry_id",
+    "date",
+    "design_only",
+    "genres"
+  ]
+}

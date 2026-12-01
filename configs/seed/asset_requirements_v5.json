@@ -1,0 +1,18 @@
+{
+  "playerRun": {
+    "visual_brief": {
+      "identity": "用户将在当前流程定义角色",
+      "style": "简洁2D卡通",
+      "body_form": "由本轮需求确定",
+      "appearance": "由本轮需求确定",
+      "head_or_hair": "由本轮需求确定",
+      "clothing": "由本轮需求确定",
+      "weapon_appearance": "本轮确认的一把射击武器",
+      "primary_color": "由本轮需求确定",
+      "secondary_color": "由本轮需求确定"
+    }
+  },
+  "background": {
+    "visual_brief": "由本轮需求确定"
+  }
+}

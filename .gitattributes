@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf
+# No large binaries in this release. Add exact LFS paths only after review.
+# Model weights are always excluded, including from LFS.

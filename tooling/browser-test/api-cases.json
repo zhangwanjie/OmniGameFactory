@@ -1,0 +1,6 @@
+[
+  {"id":"API01","name":"scene initializes with a dynamic world-bound player","acceptance":["AC001"]},
+  {"id":"API02","name":"real right-arrow input moves the player right","acceptance":["AC002"]},
+  {"id":"API03","name":"real left-arrow input moves the player left","acceptance":["AC002"]},
+  {"id":"API04","name":"held movement stops the physical body at the world boundary","acceptance":["AC003"]}
+]

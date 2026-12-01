@@ -1,0 +1,24 @@
+{
+  "schema": "ogf-dgx-deployment-1",
+  "ports": {
+    "workspace": 18074,
+    "queue": 18073,
+    "qwen": 8001,
+    "zimage": 8188,
+    "h3": 8189
+  },
+  "paths": {
+    "data": "var",
+    "models": "~/ogf-models",
+    "zimage": "services/zimage",
+    "h3": "services/h3"
+  },
+  "units": {
+    "zimage_turbo": "ogf-share-zimage.service",
+    "h3_ref2va_int8": "ogf-share-h3.service"
+  },
+  "qwen_container_name": "ogf-share-qwen-16k",
+  "qwen_image": "nvcr.io/nvidia/vllm:26.01-py3",
+  "comfy_commit": "7cee3ceb1a35503172e0dfb8dbdbdedee2aba8aa",
+  "memory_floor_bytes": 4294967296
+}

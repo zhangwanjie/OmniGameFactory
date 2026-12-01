@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ogf://schemas/side-scroller-shooter/game-config-1.0.0",
+  "title": "Side-Scroller Shooter Game Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "gameTypeId",
+    "templateId",
+    "title",
+    "viewport",
+    "world",
+    "player",
+    "level",
+    "enemies",
+    "winCondition",
+    "loseCondition"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "gameTypeId": {
+      "const": "side_scroller_action"
+    },
+    "templateId": {
+      "const": "side_scroller_shooter"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "backgroundColor"
+      ],
+      "properties": {
+        "width": {
+          "const": 960
+        },
+        "height": {
+          "const": 540
+        },
+        "backgroundColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      }
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "groundY",
+        "gravityY",
+        "exitX"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 960,
+          "maximum": 10000
+        },
+        "groundY": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 520
+        },
+        "gravityY": {
+          "type": "number",
+          "minimum": 100,
+          "maximum": 2000
+        },
+        "exitX": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 9999
+        }
+      }
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spawnX",
+        "spawnY",
+        "speed",
+        "jumpVelocity",
+        "maxHealth",
+        "fireCooldownMs",
+        "projectileSpeed",
+        "projectileDamage",
+        "invulnerabilityMs",
+        "displayWidth",
+        "displayHeight"
+      ],
+      "properties": {
+        "spawnX": {
+          "type": "number",
+          "minimum": 0
+        },
+        "spawnY": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 540
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 100,
+          "maximum": 500
+        },
+        "jumpVelocity": {
+          "type": "number",
+          "minimum": 250,
+          "maximum": 900
+        },
+        "maxHealth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "fireCooldownMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 1000
+        },
+        "projectileSpeed": {
+          "type": "number",
+          "minimum": 250,
+          "maximum": 1200
+        },
+        "projectileDamage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "invulnerabilityMs": {
+          "type": "integer",
+          "minimum": 250,
+          "maximum": 2000
+        },
+        "displayWidth": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 128
+        },
+        "displayHeight": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 160
+        }
+      }
+    },
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platforms"
+      ],
+      "properties": {
+        "platforms": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,40}$"
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0
+              },
+              "y": {
+                "type": "number",
+                "minimum": 100,
+                "maximum": 500
+              },
+              "width": {
+                "type": "number",
+                "minimum": 50,
+                "maximum": 600
+              },
+              "height": {
+                "type": "number",
+                "minimum": 12,
+                "maximum": 60
+              }
+            }
+          }
+        }
+      }
+    },
+    "enemies": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "archetype",
+          "x",
+          "y",
+          "health",
+          "speed",
+          "contactDamage",
+          "score"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,40}$"
+          },
+          "archetype": {
+            "const": "walker"
+          },
+          "x": {
+            "type": "number",
+            "minimum": 0
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 540
+          },
+          "health": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 180
+          },
+          "contactDamage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "object"
+    },
+    "winCondition": {
+      "const": "reach_exit"
+    },
+    "loseCondition": {
+      "const": "health_depleted"
+    }
+  }
+}

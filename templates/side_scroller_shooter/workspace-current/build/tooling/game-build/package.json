@@ -1,0 +1,10 @@
+{
+  "name": "omnigame-trusted-game-build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "phaser": "3.90.0"
+  }
+}

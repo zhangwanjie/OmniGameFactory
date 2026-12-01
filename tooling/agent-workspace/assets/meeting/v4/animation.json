@@ -1,0 +1,19 @@
+{
+  "schema": "ogf-workspace-meeting-sprite-1",
+  "frame_count": 50,
+  "fps": 10,
+  "columns": 8,
+  "rows": 8,
+  "frame_width": 512,
+  "frame_height": 512,
+  "content_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 288,
+    "height": 512
+  },
+  "image": "sheet.png",
+  "fallback_image": "sheet.png",
+  "placeholder": true,
+  "license": "MIT"
+}

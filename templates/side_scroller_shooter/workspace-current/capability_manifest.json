@@ -1,0 +1,884 @@
+{
+  "asset_slots": [
+    {
+      "allowed_types": [
+        "image",
+        "spritesheet"
+      ],
+      "asset_brief_fields": [
+        "subject",
+        "appearance",
+        "clothing",
+        "world_theme",
+        "style",
+        "palette",
+        "reference",
+        "source_mode",
+        "selected_asset"
+      ],
+      "evidence_ids": [
+        "boot_preload",
+        "animation",
+        "m0_runtime"
+      ],
+      "implementation_status": "implemented",
+      "render_contract": {
+        "animation": {
+          "frame_count": "must cover run start..end, at least 2 for animated run",
+          "frame_dimensions": "explicit positive frameWidth/frameHeight",
+          "required_for_full_M0": true,
+          "supported_states": [
+            "run"
+          ]
+        },
+        "binding_file": "game/config/asset-manifest.json",
+        "binding_pointer": "/assets/playerRun",
+        "dimensions": {
+          "exact_dimensions_enforced_by_loader": false,
+          "reference_pixels": [
+            48,
+            60
+          ],
+          "rendered_pixels": [
+            44,
+            56
+          ],
+          "status": "source_derived_target_not_external_art_verified"
+        },
+        "display_size": [
+          44,
+          56
+        ],
+        "facing": "right; flipX for left",
+        "max_frames": 8,
+        "path": null,
+        "preferred_file_format": "PNG",
+        "static_image": true,
+        "verification_status": "missing_binding_missing_file_fallback_only"
+      },
+      "required_for_production": true,
+      "runtime_verified": false,
+      "slot_id": "playerRun"
+    },
+    {
+      "allowed_types": [
+        "image",
+        "spritesheet"
+      ],
+      "asset_brief_fields": [
+        "subject",
+        "appearance",
+        "clothing",
+        "world_theme",
+        "style",
+        "palette",
+        "reference",
+        "source_mode",
+        "selected_asset"
+      ],
+      "evidence_ids": [
+        "boot_preload",
+        "texture_resolver",
+        "m0_runtime"
+      ],
+      "implementation_status": "implemented",
+      "render_contract": {
+        "animation": {
+          "frame_count": "2..64; start < end < frameCount <= image capacity",
+          "frame_dimensions": "explicit positive frameWidth/frameHeight; divisible image",
+          "key": "enemyBasicRun",
+          "required_for_full_M0": true,
+          "supported_states": [
+            "run"
+          ]
+        },
+        "binding_file": "game/config/asset-manifest.json",
+        "binding_pointer": "/assets/enemyBasic",
+        "dimensions": {
+          "exact_dimensions_enforced_by_loader": false,
+          "reference_pixels": [
+            48,
+            48
+          ],
+          "rendered_pixels": [
+            46,
+            46
+          ],
+          "status": "source_derived_target_not_external_art_verified"
+        },
+        "display_size": [
+          46,
+          46
+        ],
+        "path": null,
+        "physics_contract": "46x46 display; preserve P334 world body 34*46/48 by 38*46/48 and offsets 6*46/48,7*46/48",
+        "preferred_file_format": "PNG",
+        "production_method": "Video → Sprite Sheet → Game Runtime",
+        "production_requires_animation": true,
+        "shared_by": "all walker instances",
+        "static_mode": "STATIC_COMPATIBILITY_MODE",
+        "verification_status": "fixture_browser_verified_formal_asset_unverified"
+      },
+      "required_for_production": true,
+      "runtime_verified": false,
+      "slot_id": "enemyBasic"
+    },
+    {
+      "allowed_types": [
+        "image"
+      ],
+      "asset_brief_fields": [
+        "subject",
+        "appearance",
+        "clothing",
+        "world_theme",
+        "style",
+        "palette",
+        "reference",
+        "source_mode",
+        "selected_asset"
+      ],
+      "evidence_ids": [
+        "boot_preload",
+        "texture_resolver",
+        "m0_runtime"
+      ],
+      "implementation_status": "implemented",
+      "render_contract": {
+        "animation": {
+          "frame_count": null,
+          "frame_dimensions": null,
+          "required_for_full_M0": false,
+          "supported_states": []
+        },
+        "binding_file": "game/config/asset-manifest.json",
+        "binding_pointer": "/assets/background",
+        "dimensions": {
+          "exact_dimensions_enforced_by_loader": false,
+          "reference_pixels": [
+            3600,
+            540
+          ],
+          "rendered_pixels": [
+            3600,
+            540
+          ],
+          "status": "source_derived_target_not_external_art_verified"
+        },
+        "path": null,
+        "preferred_file_format": "PNG",
+        "recommended_size": [
+          3600,
+          540
+        ],
+        "render": "stretched to world.width x 540",
+        "verification_status": "missing_binding_missing_file_fallback_only"
+      },
+      "required_for_production": true,
+      "runtime_verified": false,
+      "slot_id": "background"
+    },
+    {
+      "allowed_types": [
+        "image"
+      ],
+      "asset_brief_fields": [
+        "subject",
+        "appearance",
+        "clothing",
+        "world_theme",
+        "style",
+        "palette",
+        "reference",
+        "source_mode",
+        "selected_asset"
+      ],
+      "evidence_ids": [
+        "boot_preload",
+        "texture_resolver",
+        "m0_runtime"
+      ],
+      "implementation_status": "implemented",
+      "render_contract": {
+        "animation": {
+          "frame_count": null,
+          "frame_dimensions": null,
+          "required_for_full_M0": false,
+          "supported_states": []
+        },
+        "binding_file": "game/config/asset-manifest.json",
+        "binding_pointer": "/assets/ground",
+        "dimensions": {
+          "exact_dimensions_enforced_by_loader": false,
+          "reference_pixels": [
+            64,
+            64
+          ],
+          "rendered_pixels": null,
+          "status": "source_derived_target_not_external_art_verified"
+        },
+        "path": null,
+        "preferred_file_format": "PNG",
+        "recommended_size": [
+          64,
+          64
+        ],
+        "render": "tileSprite shared by ground and platforms",
+        "verification_status": "missing_binding_missing_file_fallback_only"
+      },
+      "required_for_production": true,
+      "runtime_verified": false,
+      "slot_id": "ground"
+    },
+    {
+      "allowed_types": [
+        "image"
+      ],
+      "asset_brief_fields": [
+        "subject",
+        "appearance",
+        "clothing",
+        "world_theme",
+        "style",
+        "palette",
+        "reference",
+        "source_mode",
+        "selected_asset"
+      ],
+      "evidence_ids": [
+        "boot_preload",
+        "texture_resolver",
+        "m0_runtime"
+      ],
+      "implementation_status": "implemented",
+      "render_contract": {
+        "animation": {
+          "frame_count": null,
+          "frame_dimensions": null,
+          "required_for_full_M0": false,
+          "supported_states": []
+        },
+        "binding_file": "game/config/asset-manifest.json",
+        "binding_pointer": "/assets/projectile",
+        "dimensions": {
+          "exact_dimensions_enforced_by_loader": false,
+          "reference_pixels": [
+            18,
+            10
+          ],
+          "rendered_pixels": null,
+          "status": "source_derived_target_not_external_art_verified"
+        },
+        "path": null,
+        "preferred_file_format": "PNG",
+        "recommended_size": [
+          18,
+          10
+        ],
+        "render": "horizontal image; existing physics unchanged",
+        "verification_status": "missing_binding_missing_file_fallback_only"
+      },
+      "required_for_production": true,
+      "runtime_verified": false,
+      "slot_id": "projectile"
+    }
+  ],
+  "configurable_parameters": [
+    {
+      "default_value": "Frontier Run",
+      "editable": true,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "title",
+      "pointer": "/title",
+      "transform": "identity",
+      "value_schema": {
+        "maxLength": 80,
+        "minLength": 1,
+        "type": "string"
+      },
+      "verification_status": "source_only"
+    },
+    {
+      "default_value": 280,
+      "editable": true,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "player_speed",
+      "pointer": "/player/speed",
+      "transform": "identity",
+      "value_schema": {
+        "maximum": 500,
+        "minimum": 100,
+        "type": "number"
+      },
+      "verification_status": "source_only"
+    },
+    {
+      "default_value": 590,
+      "editable": true,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "player_jumpVelocity",
+      "pointer": "/player/jumpVelocity",
+      "transform": "identity",
+      "value_schema": {
+        "maximum": 900,
+        "minimum": 250,
+        "type": "number"
+      },
+      "verification_status": "source_only"
+    },
+    {
+      "default_value": 5,
+      "editable": true,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "player_maxHealth",
+      "pointer": "/player/maxHealth",
+      "transform": "identity",
+      "value_schema": {
+        "maximum": 20,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "verification_status": "source_only"
+    },
+    {
+      "default_value": 240,
+      "editable": true,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "player_fireCooldownMs",
+      "pointer": "/player/fireCooldownMs",
+      "transform": "identity",
+      "value_schema": {
+        "maximum": 1000,
+        "minimum": 100,
+        "type": "integer"
+      },
+      "verification_status": "source_only"
+    },
+    {
+      "default_value": 720,
+      "editable": true,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "player_projectileSpeed",
+      "pointer": "/player/projectileSpeed",
+      "transform": "identity",
+      "value_schema": {
+        "maximum": 1200,
+        "minimum": 250,
+        "type": "number"
+      },
+      "verification_status": "source_only"
+    },
+    {
+      "default_value": 1,
+      "editable": true,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "player_projectileDamage",
+      "pointer": "/player/projectileDamage",
+      "transform": "identity",
+      "value_schema": {
+        "maximum": 5,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "verification_status": "source_only"
+    },
+    {
+      "default_value": [
+        {
+          "archetype": "walker",
+          "contactDamage": 1,
+          "health": 2,
+          "id": "grunt-01",
+          "score": 100,
+          "speed": 72,
+          "x": 690,
+          "y": 438
+        },
+        {
+          "archetype": "walker",
+          "contactDamage": 1,
+          "health": 2,
+          "id": "grunt-02",
+          "score": 100,
+          "speed": 82,
+          "x": 1220,
+          "y": 438
+        },
+        {
+          "archetype": "walker",
+          "contactDamage": 1,
+          "health": 3,
+          "id": "grunt-03",
+          "score": 150,
+          "speed": 92,
+          "x": 1900,
+          "y": 438
+        },
+        {
+          "archetype": "walker",
+          "contactDamage": 1,
+          "health": 3,
+          "id": "grunt-04",
+          "score": 150,
+          "speed": 98,
+          "x": 2760,
+          "y": 438
+        }
+      ],
+      "editable": true,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "enemies",
+      "pointer": "/enemies",
+      "transform": "identity",
+      "value_schema": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "archetype": {
+              "const": "walker"
+            },
+            "contactDamage": {
+              "maximum": 3,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "health": {
+              "maximum": 10,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "id": {
+              "pattern": "^[a-z0-9-]{1,40}$",
+              "type": "string"
+            },
+            "score": {
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "speed": {
+              "maximum": 180,
+              "minimum": 20,
+              "type": "number"
+            },
+            "x": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "y": {
+              "maximum": 540,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "archetype",
+            "x",
+            "y",
+            "health",
+            "speed",
+            "contactDamage",
+            "score"
+          ],
+          "type": "object"
+        },
+        "maxItems": 20,
+        "minItems": 1,
+        "type": "array"
+      },
+      "verification_status": "source_only"
+    },
+    {
+      "default_value": [
+        {
+          "height": 20,
+          "id": "platform-a",
+          "width": 170,
+          "x": 900,
+          "y": 365
+        },
+        {
+          "height": 20,
+          "id": "platform-b",
+          "width": 210,
+          "x": 1540,
+          "y": 330
+        },
+        {
+          "height": 20,
+          "id": "platform-c",
+          "width": 190,
+          "x": 2320,
+          "y": 375
+        }
+      ],
+      "editable": true,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "level_platforms",
+      "pointer": "/level/platforms",
+      "transform": "identity",
+      "value_schema": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "maximum": 60,
+              "minimum": 12,
+              "type": "number"
+            },
+            "id": {
+              "pattern": "^[a-z0-9-]{1,40}$",
+              "type": "string"
+            },
+            "width": {
+              "maximum": 600,
+              "minimum": 50,
+              "type": "number"
+            },
+            "x": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "y": {
+              "maximum": 500,
+              "minimum": 100,
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "type": "object"
+        },
+        "maxItems": 30,
+        "type": "array"
+      },
+      "verification_status": "source_only"
+    },
+    {
+      "default_value": 3420,
+      "editable": true,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "world_exit",
+      "pointer": "/world/exitX",
+      "transform": "identity",
+      "value_schema": {
+        "maximum": 9999,
+        "minimum": 500,
+        "type": "integer"
+      },
+      "verification_status": "source_only"
+    }
+  ],
+  "development_status": "existing_verified_candidate",
+  "evidence_ids": [
+    "runtime_report",
+    "config_schema",
+    "asset_schema",
+    "m0_runtime",
+    "m0_build",
+    "m3r12b_animation_fixture",
+    "m3r12b_gameplay_fixture"
+  ],
+  "features": [
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "move_left_right",
+      "implementation_status": "implemented",
+      "name": "move_left_right",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "single_jump",
+      "implementation_status": "implemented",
+      "name": "single_jump",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "left_right_projectile_fire",
+      "implementation_status": "implemented",
+      "name": "left_right_projectile_fire",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "projectile_velocity_no_gravity",
+      "implementation_status": "implemented",
+      "name": "projectile_velocity_no_gravity",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "walker_enemy",
+      "implementation_status": "implemented",
+      "name": "walker_enemy",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "enemy_hit_kill",
+      "implementation_status": "implemented",
+      "name": "enemy_hit_kill",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "score",
+      "implementation_status": "implemented",
+      "name": "score",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "player_contact_damage",
+      "implementation_status": "implemented",
+      "name": "player_contact_damage",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "health",
+      "implementation_status": "implemented",
+      "name": "health",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "reach_exit_win",
+      "implementation_status": "implemented",
+      "name": "reach_exit_win",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "health_depleted_loss",
+      "implementation_status": "implemented",
+      "name": "health_depleted_loss",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "restart",
+      "implementation_status": "implemented",
+      "name": "restart",
+      "verification_status": "browser_verified"
+    },
+    {
+      "evidence_ids": [
+        "m0_runtime",
+        "runtime_report"
+      ],
+      "feature_id": "fixed_sprint",
+      "implementation_status": "implemented",
+      "name": "fixed_sprint",
+      "verification_status": "browser_verified"
+    }
+  ],
+  "fixed_architecture": {
+    "collision": "existing platforms/player/walker/projectile callbacks",
+    "controller": "P334 PlayerController with fixed Sprint",
+    "engine": "Phaser 3.90.0",
+    "game_loop": "existing Phaser scene lifecycle",
+    "physics": "Arcade Physics; gravityY=1100; not user editable",
+    "scene_management": "BootScene -> GameScene",
+    "state_management": "playing/won/lost; R restart"
+  },
+  "fixed_parameters": [
+    {
+      "default_value": "reach_exit",
+      "editable": false,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "win_condition",
+      "pointer": "/winCondition",
+      "transform": "identity",
+      "value_schema": {
+        "const": "reach_exit"
+      },
+      "verification_status": "baseline_verified"
+    },
+    {
+      "default_value": "health_depleted",
+      "editable": false,
+      "evidence_ids": [
+        "baseline_config",
+        "config_schema"
+      ],
+      "parameter_id": "lose_condition",
+      "pointer": "/loseCondition",
+      "transform": "identity",
+      "value_schema": {
+        "const": "health_depleted"
+      },
+      "verification_status": "baseline_verified"
+    }
+  ],
+  "fixed_rules": {
+    "controls": "hardcoded existing keys",
+    "default_config_sha256": "1d4fd81e904b1bbb9f5df0ecea2c5ca3c9cb17e952532960bb3d45bd79ae25a3",
+    "enemy_archetype": "walker",
+    "enemy_visual_variants": 1,
+    "levels": 1,
+    "m0_source_sha256": "960e08a346e22dffcaad24449c83df078d56d94a6debfe21e29af41ee1e27445",
+    "m0_validation": {
+      "asset_slots_loaded": 0,
+      "note": "single_jump gameplay subassertion passed, actual run animation failed; see real per-case data",
+      "passed": 8,
+      "required_slots": 5,
+      "strict_acceptance_passed": false,
+      "total": 10
+    },
+    "sprint": {
+      "base_speed": 280,
+      "configurable": false,
+      "cooldown": false,
+      "multiplier": 1.5,
+      "speed": 420,
+      "stamina": false
+    },
+    "sprint_configurable": false,
+    "sprint_enabled": true,
+    "sprint_multiplier": 1.5,
+    "weapon_mechanism": "single horizontal projectile"
+  },
+  "genre_id": "side_scroller_shooter",
+  "implementation_gaps": [
+    "formal Video-derived enemy asset production and acceptance",
+    "real project and questionnaire source registration with explicit user design confirmation",
+    "review and deployment of this isolated candidate registration",
+    "final controlled asset materialization and complete production handoff"
+  ],
+  "legacy_identity": {
+    "adapter_path": "backend/app/template_contracts/legacy_identity.py",
+    "adapter_status": "implemented_isolated_not_production_integrated",
+    "host_registration": "compatibility_registration.json",
+    "legacy_game_type_id": "side_scroller_action",
+    "legacy_template_version": "0.1.0",
+    "policy": "preserve original gameTypeId/schema const at legacy serialization boundary; never rewrite original artifacts",
+    "public_genre_id": "side_scroller_shooter"
+  },
+  "production_enabled": false,
+  "prohibited_customizations": [
+    "arbitrary_code",
+    "arbitrary_core_game_loop",
+    "arbitrary_physics_architecture",
+    "boss",
+    "change_physics",
+    "editable_sprint_multiplier",
+    "items",
+    "multi_level",
+    "multi_weapon",
+    "multiple_levels",
+    "multiple_weapon_slots",
+    "network_multiplayer",
+    "new_animation_state",
+    "new_animation_states",
+    "remap_controls",
+    "replace_collision_architecture",
+    "rewrite_core_loop",
+    "rewrite_state_management",
+    "special_skills",
+    "spread_weapon",
+    "supplies",
+    "unregistered_feature"
+  ],
+  "regression_test_profile": "m0-shooter-10",
+  "schema_version": "1.0.0",
+  "template_id": "side_scroller_shooter",
+  "template_version": "0.1.2+m3r12b.candidate",
+  "validation_profile": "m0-shooter-10",
+  "verified_extension_interfaces": [
+    {
+      "evidence_ids": [
+        "harness_scope",
+        "harness_limits",
+        "harness_apply",
+        "runtime_report"
+      ],
+      "interface_id": "single_method_playercontroller_v1",
+      "limits": {
+        "ast_body_only": true,
+        "edits": 1,
+        "max_fragment_bytes": 1024,
+        "max_fragment_lines": 12
+      },
+      "production_available": false,
+      "scope": "PlayerController.js: constructor/update/getSnapshot only; capability of isolated infrastructure, not arbitrary game extension API"
+    }
+  ]
+}

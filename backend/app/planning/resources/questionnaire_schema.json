@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ogf:phase340:questionnaire-1.0.0",
+  "title": "questionnaire-1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "questionnaire_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+    },
+    "genre_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+    },
+    "template_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "template_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "design_status": {
+      "enum": [
+        "ready_for_implementation",
+        "planned_template",
+        "routing_only"
+      ]
+    },
+    "execution_enabled": {
+      "const": false
+    },
+    "template_ready": {
+      "type": "boolean"
+    },
+    "entry_question_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+    },
+    "terminal_nodes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "finish",
+          "unsupported",
+          "confirm_genre"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+          },
+          "question_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input_type": {
+            "enum": [
+              "single_choice",
+              "multiple_choice",
+              "text",
+              "number",
+              "image_reference",
+              "asset_selection"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {},
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "label",
+                "description"
+              ]
+            }
+          },
+          "allow_custom_input": {
+            "type": "boolean"
+          },
+          "allow_random_examples": {
+            "type": "boolean"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "default_value": {},
+          "next_question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conditional_rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "when": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "question_id": {
+                      "type": "string",
+                      "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+                    },
+                    "operator": {
+                      "enum": [
+                        "eq",
+                        "in",
+                        "answered"
+                      ]
+                    },
+                    "value": {}
+                  },
+                  "required": [
+                    "question_id",
+                    "operator",
+                    "value"
+                  ]
+                },
+                "next_question": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "when",
+                "next_question"
+              ]
+            }
+          },
+          "template_config_mapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "capability_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "enum": [
+                    "implemented",
+                    "planned"
+                  ]
+                },
+                "transform": {
+                  "enum": [
+                    "identity",
+                    "difficulty_preset_v1",
+                    "shared_style",
+                    "none",
+                    "parse_platform_proposal_v1"
+                  ]
+                }
+              },
+              "required": [
+                "capability_id",
+                "target",
+                "status",
+                "transform"
+              ]
+            }
+          },
+          "asset_mapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "capability_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "enum": [
+                    "implemented",
+                    "planned"
+                  ]
+                },
+                "transform": {
+                  "enum": [
+                    "identity",
+                    "difficulty_preset_v1",
+                    "shared_style",
+                    "none",
+                    "parse_platform_proposal_v1"
+                  ]
+                }
+              },
+              "required": [
+                "capability_id",
+                "target",
+                "status",
+                "transform"
+              ]
+            }
+          },
+          "validation_rules": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "max_length": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "cross_answer_constraints": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "when": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "question_id": {
+                          "type": "string",
+                          "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+                        },
+                        "operator": {
+                          "enum": [
+                            "eq",
+                            "in",
+                            "answered"
+                          ]
+                        },
+                        "value": {}
+                      },
+                      "required": [
+                        "question_id",
+                        "operator",
+                        "value"
+                      ]
+                    },
+                    "requires": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "question_id": {
+                          "type": "string",
+                          "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+                        },
+                        "operator": {
+                          "enum": [
+                            "eq",
+                            "not_eq",
+                            "in",
+                            "answered"
+                          ]
+                        },
+                        "value": {}
+                      },
+                      "required": [
+                        "question_id",
+                        "operator",
+                        "value"
+                      ]
+                    },
+                    "error": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "when",
+                    "requires",
+                    "error"
+                  ]
+                }
+              }
+            },
+            "required": []
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "uniqueItems": true
+          },
+          "required_feature_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "uniqueItems": true
+          },
+          "answer_schema": {
+            "type": "object"
+          },
+          "examples": {
+            "type": "array",
+            "items": {},
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "question_id",
+          "question_text",
+          "description",
+          "input_type",
+          "options",
+          "allow_custom_input",
+          "allow_random_examples",
+          "required",
+          "default_value",
+          "next_question",
+          "conditional_rules",
+          "template_config_mapping",
+          "asset_mapping",
+          "validation_rules",
+          "depends_on",
+          "required_feature_ids",
+          "answer_schema",
+          "examples"
+        ]
+      },
+      "minItems": 1
+    },
+    "dependency_policy": {
+      "const": "invalidate_transitive_dependents_keep_history"
+    },
+    "random_policy": {
+      "const": "host_seeded_examples_never_committed_without_confirmation"
+    }
+  },
+  "required": [
+    "schema_version",
+    "questionnaire_id",
+    "genre_id",
+    "template_id",
+    "template_version",
+    "design_status",
+    "execution_enabled",
+    "template_ready",
+    "entry_question_id",
+    "terminal_nodes",
+    "questions",
+    "dependency_policy",
+    "random_policy"
+  ]
+}

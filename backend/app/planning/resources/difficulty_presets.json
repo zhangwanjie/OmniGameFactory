@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "transform": "difficulty_preset_v1",
+  "runtime_implemented": false,
+  "presets": {
+    "gentle": {
+      "/player/maxHealth": 8,
+      "/player/fireCooldownMs": 240
+    },
+    "standard": {
+      "/player/maxHealth": 5,
+      "/player/fireCooldownMs": 240
+    },
+    "challenging": {
+      "/player/maxHealth": 3,
+      "/player/fireCooldownMs": 300
+    }
+  },
+  "verification": "standard matches historical baseline; other presets source-schema-valid only; each candidate must pass fresh gameplay"
+}

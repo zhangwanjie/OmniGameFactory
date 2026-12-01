@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "gameTypeId": "side_scroller_action",
+  "templateId": "side_scroller_shooter",
+  "title": "Frontier Run",
+  "viewport": {
+    "width": 960,
+    "height": 540,
+    "backgroundColor": "#101827"
+  },
+  "world": {
+    "width": 3600,
+    "groundY": 470,
+    "gravityY": 1100,
+    "exitX": 3420
+  },
+  "player": {
+    "spawnX": 120,
+    "spawnY": 438,
+    "speed": 280,
+    "jumpVelocity": 590,
+    "maxHealth": 5,
+    "fireCooldownMs": 240,
+    "projectileSpeed": 720,
+    "projectileDamage": 1,
+    "invulnerabilityMs": 850,
+    "displayWidth": 44,
+    "displayHeight": 56
+  },
+  "level": {
+    "platforms": [
+      {
+        "id": "platform-a",
+        "x": 900,
+        "y": 365,
+        "width": 170,
+        "height": 20
+      },
+      {
+        "id": "platform-b",
+        "x": 1540,
+        "y": 330,
+        "width": 210,
+        "height": 20
+      },
+      {
+        "id": "platform-c",
+        "x": 2320,
+        "y": 375,
+        "width": 190,
+        "height": 20
+      }
+    ]
+  },
+  "enemies": [
+    {
+      "id": "grunt-01",
+      "archetype": "walker",
+      "x": 690,
+      "y": 438,
+      "health": 2,
+      "speed": 72,
+      "contactDamage": 1,
+      "score": 100
+    },
+    {
+      "id": "grunt-02",
+      "archetype": "walker",
+      "x": 1220,
+      "y": 438,
+      "health": 2,
+      "speed": 82,
+      "contactDamage": 1,
+      "score": 100
+    },
+    {
+      "id": "grunt-03",
+      "archetype": "walker",
+      "x": 1900,
+      "y": 438,
+      "health": 3,
+      "speed": 92,
+      "contactDamage": 1,
+      "score": 150
+    },
+    {
+      "id": "grunt-04",
+      "archetype": "walker",
+      "x": 2760,
+      "y": 438,
+      "health": 3,
+      "speed": 98,
+      "contactDamage": 1,
+      "score": 150
+    }
+  ],
+  "controls": {
+    "moveLeft": [
+      "A",
+      "LEFT"
+    ],
+    "moveRight": [
+      "D",
+      "RIGHT"
+    ],
+    "jump": [
+      "SPACE",
+      "W",
+      "UP"
+    ],
+    "fire": [
+      "J",
+      "X",
+      "K"
+    ],
+    "restart": [
+      "R"
+    ]
+  },
+  "winCondition": "reach_exit",
+  "loseCondition": "health_depleted"
+}

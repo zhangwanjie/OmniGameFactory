@@ -1,0 +1,26 @@
+{
+  "image": "nvcr.io/nvidia/vllm:26.01-py3",
+  "command": [
+    "serve",
+    "/model",
+    "--served-model-name",
+    "Qwen3-Coder-30B-A3B-Instruct-FP8",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--dtype",
+    "auto",
+    "--max-model-len",
+    "16384",
+    "--max-num-seqs",
+    "1",
+    "--gpu-memory-utilization",
+    "0.5",
+    "--enforce-eager"
+  ],
+  "model_repository": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+  "license": "Apache-2.0",
+  "model_revision": null,
+  "known_original_weight_sha256": null
+}

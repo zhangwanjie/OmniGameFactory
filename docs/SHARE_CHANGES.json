@@ -1,0 +1,284 @@
+{
+  "schema": "ogf-portability-changes-1",
+  "modified_copied_files": [
+    {
+      "path": "backend/app/pilot/resources/reconciliation_cases.json",
+      "source_sha256": "c7d12f0eccf8bdf9acc6b650811c00c7e9b0ff6be75a450f1151f87658a538b1",
+      "share_sha256": "a98afb614953224ecdda9ef4352878ae05d9184077537a2ce1e478313cb4efa3"
+    },
+    {
+      "path": "backend/app/planning/resources/frozen_game_design_schema_1.json",
+      "source_sha256": "b5f3a08ed2f014e2a01c0c14e172e02a49570db07eec454ba3263b7125bc8127",
+      "share_sha256": "720e876bbad94e394d7cde9d9234a529d2bf540b46214eeb303ab96c7beb4ef7"
+    },
+    {
+      "path": "backend/app/planning/resources/game_design_input_v2_schema.json",
+      "source_sha256": "1d7ac4d447e7e15c019d2234cfbfe37042b579bfca29d101051c59804257d93d",
+      "share_sha256": "cb807d39c054d1dbe90d967600a5a2009e8558cce71ea248b404db6d90c4e540"
+    },
+    {
+      "path": "backend/app/planning/resources/game_design_schema_1_1_0.json",
+      "source_sha256": "a010f48cec3a20b6f86d4b58a39b08ee8d2781600ad83a17128b5f11ba79041b",
+      "share_sha256": "1fe7a7fca6bd8befdec4d8e2f0e9cf118c6d22187ebb004fccddad8fd48ce734"
+    },
+    {
+      "path": "backend/app/planning/resources/m2_template_registration.json",
+      "source_sha256": "d3d907daad94fe7dd82a4239714665b2d7403fe66516fb13de6a8b7745513d65",
+      "share_sha256": "764bfccbf5af8109fd93c6279d056eb805e751fec92dc183f6f243e6c43ee69e"
+    },
+    {
+      "path": "backend/app/planning/resources/policy.json",
+      "source_sha256": "e3e4e137ed9140a1b351ed05678c98756167581895a4d1acb1a3905ef9aa7d7e",
+      "share_sha256": "e94755614232e914823d19033c7198066389419f6768448b476079ece6b855ff"
+    },
+    {
+      "path": "backend/app/prototype/player_actions_v1/contract.schema.json",
+      "source_sha256": "b322f9810281922e173a357c8fda179640cc00efe5144d4586ef4b93c0f48c83",
+      "share_sha256": "a9abf9b9eac998f46acb7f0212de41e4f89792bb14dbdb312b2583c9508f6617"
+    },
+    {
+      "path": "backend/app/prototype/prompt_normalization.py",
+      "source_sha256": "a9cdd1e5d9dfe44fd72df37ca125d34280162826f2abfcb191944b4b907d6abd",
+      "share_sha256": "68f9b2e776532be5dbb436a663b8c9085a1b169421ed803e2099d530bd358021"
+    },
+    {
+      "path": "backend/app/prototype/registry.py",
+      "source_sha256": "c6d1bcaf04df3774fa104c8316cb260fef5b7de71520f2ed14acee8753c12c0b",
+      "share_sha256": "a1dc3b486c1cda4ad3bcbdf3340dfdc69c880598962e39a10c127182bf1ea746"
+    },
+    {
+      "path": "backend/app/prototype/workspace_archive.py",
+      "source_sha256": "a7237684463878cb1723dec80c18e1d973500abd196ab13f098e30c7e2d34783",
+      "share_sha256": "2724be89bbe8a370fe7b78478a3ea02aa7da8e738f691a18d80c88203e13ba27"
+    },
+    {
+      "path": "backend/app/prototype/workspace_discussion.py",
+      "source_sha256": "d9f67c27434cb5f168b36805fdb855700b851edd359c50a2dd7bff099d724181",
+      "share_sha256": "3b3838cd7ba3b1cba654fa728f59df8e8771e8df5027ee467d5e614135278c15"
+    },
+    {
+      "path": "backend/app/prototype/workspace_flows.py",
+      "source_sha256": "a695e7e8e6f17f83d24c5172734c1942b0578bc8c1bef8752792961b7bee52e6",
+      "share_sha256": "37dbdef6175855d93cae4a05245af6106dea95228b2c34e51609a9ec63c4e6df"
+    },
+    {
+      "path": "backend/app/services/model_observer.py",
+      "source_sha256": "98c770563f3f22fd9c7d18a4c7bbcce94a581558596ca0006181f4ae0a29c780",
+      "share_sha256": "7e9dca64a5ce28ccfd429e83ce83195e37d74af95562563380df16875474bf64"
+    },
+    {
+      "path": "backend/app/services/resource_monitor.py",
+      "source_sha256": "34016581f39a5e38c303d918c509adb10210708115487b40b41446c087ed2172",
+      "share_sha256": "f925d779e3b0ef6bf274fecb7cd48a4db786c4712d3b91735f7d5d9b2bc99187"
+    },
+    {
+      "path": "templates/side_scroller_shooter/workspace-current/README.md",
+      "source_sha256": "d1cf1cc256733841ddc753bdf7074da94cc56d68b9f51f845a713888db7885f0",
+      "share_sha256": "00e187332b8c05bdbd939c41c58e9804a6e254314fbc5f113385565715902766"
+    },
+    {
+      "path": "tooling/agent-workspace/agent-animations.js",
+      "source_sha256": "8f0bf653867281586d179fa92b3a0c7d9f0899a18075c37e6a0b01613c57b700",
+      "share_sha256": "2557204a3a9813059d2edf8471a33d8e150f709db178fed36484ec0f97198045"
+    },
+    {
+      "path": "tooling/agent-workspace/assets/agent_idle_manifest.json",
+      "source_sha256": "14940d771c7327296d325bdc6f8afc3485ecfb4d2157a40e00e223408a8be2dc",
+      "share_sha256": "8f684b82c0368918a7920c8bdcaa3498ab27f6cc6290b11749426422a3784706"
+    },
+    {
+      "path": "tooling/agent-workspace/assets/agent_work_motion_manifest.json",
+      "source_sha256": "4b18219819a94c298ed34ea77eda6d935f6a9c4be54332eec3f1f3a32aa36823",
+      "share_sha256": "3af16f54f2fa0fca953c6ec15878c30f529d4e31e879fb708c636dbacb501787"
+    },
+    {
+      "path": "tooling/agent-workspace/index.html",
+      "source_sha256": "c9c490764a80f47f5548d30c0cbe62f8f673826a3c43acb949305997cb3ed70d",
+      "share_sha256": "4a5959801e214abde8537211243f0e6c345574071ff97126a96dedcd927a6777"
+    },
+    {
+      "path": "tooling/agent-workspace/meeting-player.js",
+      "source_sha256": "147501007653d32755144b90079f43a048eddeb48329620264b6af924b283365",
+      "share_sha256": "1c0054789979e6d4d46df8a98f36a94f9256f9a259d665855ffc300f90a4ae82"
+    },
+    {
+      "path": "tooling/agent-workspace/server.py",
+      "source_sha256": "f5fccf91e36f0979217c3237d8ed2720e852020f75c7d1a53fb96fcb367d2ada",
+      "share_sha256": "b28202a24e71ee99e1ee53978374738751349239d1c115e95f04f3300e45c5ff"
+    },
+    {
+      "path": "tooling/agent-workspace/workspace-flow.js",
+      "source_sha256": "c322e3cdfcc8175011b083401e018849b7ccce58bf1bb207ef66d5d1dc869bd6",
+      "share_sha256": "eee94f958aaa70cdbe24751ec73b2c7a122137e040ecdf235497c3eee33e9f04"
+    },
+    {
+      "path": "tooling/agent-workspace/workspace.css",
+      "source_sha256": "e1f73dbc95a8d19156cd44ecb65cc7264cc0902c2dc3b722e4595c997a598385",
+      "share_sha256": "70cc5bef6e1c51f30acab3ab6e574ed3f45623b90db83237dac9716972845f1b"
+    },
+    {
+      "path": "tooling/agent-workspace/workspace.js",
+      "source_sha256": "fae707f2db54083e233e34ab2ff8d77aadcc0c4714c15715176303b98f2f4633",
+      "share_sha256": "ce6f0b377e733c2dfa9ac8b9974e4e5de1dc091db50615b5df187b35d7313868"
+    },
+    {
+      "path": "tooling/image-pipeline-lab/server.py",
+      "source_sha256": "1493e37b3c3cf59cf5b73104412a52192c8b240c74e602b43404ddce1121e793",
+      "share_sha256": "bcd2fd0d523c25b4f051926334fb25f8097b6b838bd76fd70202f0487276db16"
+    },
+    {
+      "path": "tooling/m3-r1/backend.py",
+      "source_sha256": "dc9140bd93e9699607e8f6233866bf15032b2d00549ff669f9331369df8bc77a",
+      "share_sha256": "29c3662c86f5ab4be365fef1d27d4bc5f3801f1ca4ee03b0648d0ec14a96834a"
+    },
+    {
+      "path": "tooling/model-lifecycle/live_backend.py",
+      "source_sha256": "721cac084174dc68b9166d08251c0c4ddd030cceb0e80c04c22aabb90017f3e4",
+      "share_sha256": "4c5ad2c222bbaa569907ab3778899fed60d76354c2abc06bb5f0ebaef15b8d2d"
+    },
+    {
+      "path": "tooling/model-lifecycle/serial_backend.py",
+      "source_sha256": "adce4e3ff2bd5a80a0396a8983a77ed1d5b8c0a3f4d87af3603a237ebbd0b1a7",
+      "share_sha256": "d6aa788e54dacad7609656731aa70351f8499e927a891b32bb804c83b447f915"
+    },
+    {
+      "path": "tooling/prototype/agent_animation_worker.py",
+      "source_sha256": "05b030107d5c4f4ab503c13923afcf27e5d17fe8f8134ecc817c2824e083d701",
+      "share_sha256": "22c40aa8a9e8315a2801a77f9d98b5f6f4f7815faa0c32d8a178ed4cb9cabec3"
+    },
+    {
+      "path": "tooling/prototype/batch_worker.py",
+      "source_sha256": "8849cca29b18b1f8e1f6006057198f50d60dc1bfb13a669a7590c6be12d6cb61",
+      "share_sha256": "275719ca22f8796c9e1d14be4ef0f2e3f1d0d09d3c0f6cf3e93570a813f87bdb"
+    },
+    {
+      "path": "tooling/prototype/build_game.py",
+      "source_sha256": "718a6984289fa3c487cd9bf4a6e17bf073ea51edd3f501a856f7e5ab7400609d",
+      "share_sha256": "ab83d654b7803a451f1b99071df21d96d907919bc6d66da2b44c45c292598114"
+    },
+    {
+      "path": "tooling/prototype/game_bgm.py",
+      "source_sha256": "b0edeb87f827b0acf8b14b1b71976f5ea15769433ddfc58f5c749ba53aad0e51",
+      "share_sha256": "a89d75c2e1a865d8895468270e716be18c8bc0963212d11db46bb765ec41d34f"
+    },
+    {
+      "path": "tooling/prototype/lab_preview.py",
+      "source_sha256": "e8407536f00e1c858cda304d3c82d1c07341a6544b359152bd067eecd8b8b334",
+      "share_sha256": "ff636679f4a3fdd5a82cbe90c6d00fd87d6cc0ed04ec31313802cd489fd8fed2"
+    },
+    {
+      "path": "tooling/prototype/player_actions_v1/contract.json",
+      "source_sha256": "c333aeb30869147015b97a81d82c92f9d0d8b95b4fdc07356b75636410e3d050",
+      "share_sha256": "d1eb3f9cd18b1803dd8e7747f0e91deb327ac15bd526519e5491468f1d3017c6"
+    },
+    {
+      "path": "tooling/prototype/player_actions_v1/fixture-four-actions.json",
+      "source_sha256": "f9c85be890cd564be62b6b6e9ee9f5b18b34f81cf81e3f9a595ca8a0c359894b",
+      "share_sha256": "53b46f2d38601feee7f2de53981e7dddb1c0ba3f0595cc0d6482098c24c9fb6f"
+    },
+    {
+      "path": "tooling/prototype/player_actions_v1/fixture-two-actions.json",
+      "source_sha256": "d79d7e4fccdf1884f608a4d49d19f77be1ccbd6980fe7985f7844bc027a95a65",
+      "share_sha256": "5d453e8fdc7f680721fb40b18de4d02bd693bf85a4ed6756288fcb0418f04fb3"
+    },
+    {
+      "path": "tooling/prototype/player_actions_v1/worker.py",
+      "source_sha256": "51ca2073bc94f396109affde4125c678be3772ac326c3acb7501ed60c2255931",
+      "share_sha256": "5c003990f5da357b16c571a681b3fc8086025b588d20e0375613874aac54c0e1"
+    },
+    {
+      "path": "tooling/prototype/reset_resource_guard.py",
+      "source_sha256": "8dfd9fb8cdadb0ba6fede5d3414641bb930b1e0928323ec8afdb26d85d65c912",
+      "share_sha256": "05fe592c73da741216522bbd67ffb763f56e76e79a9bf04399e6771219b3faf1"
+    },
+    {
+      "path": "tooling/prototype/resident_pair.py",
+      "source_sha256": "b09543da2ac8c270d3cd347c41afa8aaa8d2bb58abad41f10e7c850c40eaf3af",
+      "share_sha256": "ac904ce80bf1208fe088c12dba160d0a5564f714b7b3e0470543385c8a60cf32"
+    },
+    {
+      "path": "tooling/prototype/restore.py",
+      "source_sha256": "c43372d66e4b5720a581a27d1bbc4f8cc39c50ef7864b8646ab739ee6fc42792",
+      "share_sha256": "8ef9bbc1c8b052872249f0c7a092d051aa9d1460302423cb52279940adedafc9"
+    },
+    {
+      "path": "tooling/prototype/video.py",
+      "source_sha256": "94a9d147c26b454cb7e62b3459284715879efb58aa2c3dc34317c074b59a389c",
+      "share_sha256": "25024ffcbb2a21133fbd08ad2c538a07974a1f9579f9ed086bba85018cffb666"
+    },
+    {
+      "path": "tooling/prototype/worker.py",
+      "source_sha256": "9cc4cddead5e43b1d5b660827e2574398f5e51178b0e9ee66d538e48c1d75bb3",
+      "share_sha256": "f37fc2dd94eb37a8190bb2c446f6d92badb1bcbda09f2cc408412cdebe8684d0"
+    },
+    {
+      "path": "tooling/prototype/workspace_discussion_worker.py",
+      "source_sha256": "aa8dce3f1fffb57da278ae203a48cda23ebcd73c6e891d54238a889257920988",
+      "share_sha256": "3460d13b5c8b9bcd9ff3b2ccc7572360227d28f1fddb4ba4df14ac80c1c338b7"
+    }
+  ],
+  "new_files": [
+    ".gitattributes",
+    ".gitignore",
+    "assets/ASSET_SOURCES.json",
+    "backend/app/deployment.py",
+    "configs/browser-image-source.json",
+    "configs/example.json",
+    "configs/model-files.json",
+    "configs/qwen-launch.json",
+    "configs/seed/asset_requirements_v5.json",
+    "configs/seed/FREEZE_PREVIEW.json",
+    "configs/seed/game_design_v5.json",
+    "configs/seed/source_provenance_v5.json",
+    "configs/workflows/h3_ref2va_int8.json",
+    "configs/workflows/zimage_turbo.json",
+    "deploy/app.py",
+    "deploy/download_models.py",
+    "deploy/requirements/app.txt",
+    "deploy/requirements/h3_ref2va_int8.comfy.txt",
+    "deploy/requirements/h3_ref2va_int8.observed.txt",
+    "deploy/requirements/zimage_turbo.comfy.txt",
+    "deploy/requirements/zimage_turbo.observed.txt",
+    "deploy/setup.py",
+    "docs/ARCHITECTURE.md",
+    "docs/ASSETS.md",
+    "docs/ENVIRONMENT_VERSIONS.json",
+    "docs/KNOWN_GAPS.md",
+    "docs/LOCAL_SOURCE_COMPARISON.json",
+    "docs/MODELS.md",
+    "docs/OPERATIONS.md",
+    "docs/PACKAGING_REPORT.md",
+    "docs/PUBLISH_CHECKLIST.md",
+    "docs/SHARE_CHANGES.json",
+    "docs/SOURCE_INVENTORY.json",
+    "docs/STATIC_REVIEW.json",
+    "docs/UNREACHABLE_SOURCE_EXCLUDED.json",
+    "LICENSE",
+    "README.md",
+    "requirements.txt",
+    "templates/side_scroller_shooter/workspace-current/assets/.gitkeep",
+    "THIRD_PARTY_NOTICES.md",
+    "tooling/agent-workspace/assets/agent-work-motion/artist-distribution/sheet.png",
+    "tooling/agent-workspace/assets/agent-work-motion/planner-distribution/sheet.png",
+    "tooling/agent-workspace/assets/agent_animation_catalog.json",
+    "tooling/agent-workspace/assets/agent_architect.png",
+    "tooling/agent-workspace/assets/agent_architect_idle_v1.png",
+    "tooling/agent-workspace/assets/agent_artist.png",
+    "tooling/agent-workspace/assets/agent_artist_idle_v1.png",
+    "tooling/agent-workspace/assets/agent_planner.png",
+    "tooling/agent-workspace/assets/agent_planner_idle_v1.png",
+    "tooling/agent-workspace/assets/agent_tester.png",
+    "tooling/agent-workspace/assets/agent_tester_idle_v1.png",
+    "tooling/agent-workspace/assets/meeting/v4/animation.json",
+    "tooling/agent-workspace/assets/meeting/v4/sheet.png",
+    "tooling/agent-workspace/assets/office_workstations.png",
+    "tooling/agent-workspace/assets/public-agents/architect/sheet.png",
+    "tooling/agent-workspace/assets/public-agents/artist/sheet.png",
+    "tooling/agent-workspace/assets/public-agents/planner/sheet.png",
+    "tooling/agent-workspace/assets/public-agents/tester/sheet.png"
+  ],
+  "omitted_files_list": "UNREACHABLE_SOURCE_EXCLUDED.json",
+  "checksums": "Final file bytes are recorded in root SHA256SUMS; this record has no self-hash cycle.",
+  "runtime_activated": false,
+  "test_execution": false
+}

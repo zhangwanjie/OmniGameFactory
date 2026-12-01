@@ -1,0 +1,99 @@
+{
+  "batches": [],
+  "approved": {},
+  "display": {
+    "planner": {
+      "batch_id": "distribution",
+      "sheet": {
+        "path": "assets/public-agents/planner/sheet.png",
+        "sha256": "8d08e622b53d0ea6a818cc8c6a3e744185df5dda9809c51f20f882b7ae10ff37"
+      },
+      "asset_sha256": "8d08e622b53d0ea6a818cc8c6a3e744185df5dda9809c51f20f882b7ae10ff37",
+      "display_mode": "DISTRIBUTION_PLACEHOLDER",
+      "animation": {
+        "source": {
+          "original": {
+            "sha256": "45184147e6668c71e50496971033f4bf55f3b4f29d7f560aa31decf237141401"
+          }
+        },
+        "columns": 4,
+        "rows": 4,
+        "fps": 16,
+        "frame_count": 16,
+        "frame_width": 320,
+        "frame_height": 320
+      }
+    },
+    "artist": {
+      "batch_id": "distribution",
+      "sheet": {
+        "path": "assets/public-agents/artist/sheet.png",
+        "sha256": "449b6d81406a7476ce3dc977f94a1554d3315d3a98de48e80035a415f160af67"
+      },
+      "asset_sha256": "449b6d81406a7476ce3dc977f94a1554d3315d3a98de48e80035a415f160af67",
+      "display_mode": "DISTRIBUTION_PLACEHOLDER",
+      "animation": {
+        "source": {
+          "original": {
+            "sha256": "7e30952fb0170234d2dd5ced4ec314b5bdae30111af42d09392d1258863dadb8"
+          }
+        },
+        "columns": 4,
+        "rows": 4,
+        "fps": 16,
+        "frame_count": 16,
+        "frame_width": 320,
+        "frame_height": 320
+      }
+    },
+    "architect": {
+      "batch_id": "distribution",
+      "sheet": {
+        "path": "assets/public-agents/architect/sheet.png",
+        "sha256": "0ae96626d7ca0d18a7ddfcc38974078e5ad4dd248624acec2db32b4788b471ac"
+      },
+      "asset_sha256": "0ae96626d7ca0d18a7ddfcc38974078e5ad4dd248624acec2db32b4788b471ac",
+      "display_mode": "DISTRIBUTION_PLACEHOLDER",
+      "animation": {
+        "source": {
+          "original": {
+            "sha256": "063ba39c134801e287f61091de965019ec068de1e6ac653921c46dc570941fde"
+          }
+        },
+        "columns": 4,
+        "rows": 4,
+        "fps": 16,
+        "frame_count": 16,
+        "frame_width": 320,
+        "frame_height": 320
+      }
+    },
+    "tester": {
+      "batch_id": "distribution",
+      "sheet": {
+        "path": "assets/public-agents/tester/sheet.png",
+        "sha256": "0346b0717e942acee90f8b20506ff505a0f1d37e682a1ca65d22a0231c304208"
+      },
+      "asset_sha256": "0346b0717e942acee90f8b20506ff505a0f1d37e682a1ca65d22a0231c304208",
+      "display_mode": "DISTRIBUTION_PLACEHOLDER",
+      "animation": {
+        "source": {
+          "original": {
+            "sha256": "c29ef4be2c3c9a539970f40fdf1c12d120d63a79ae2ee90e65416433d184519f"
+          }
+        },
+        "columns": 4,
+        "rows": 4,
+        "fps": 16,
+        "frame_count": 16,
+        "frame_width": 320,
+        "frame_height": 320
+      }
+    }
+  },
+  "can_generate_pilot": false,
+  "can_generate_remaining": false,
+  "halted": false,
+  "paused": false,
+  "source_kind": "distribution_placeholders_not_user_approved_assets"
+}

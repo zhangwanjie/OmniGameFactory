@@ -1,0 +1,37 @@
+{
+  "included": [
+    {
+      "role": "planner",
+      "source": "procedurally authored geometric placeholder, not the original Agent illustration",
+      "license": "MIT",
+      "reference_sha256": "45184147e6668c71e50496971033f4bf55f3b4f29d7f560aa31decf237141401",
+      "sheet_sha256": "8d08e622b53d0ea6a818cc8c6a3e744185df5dda9809c51f20f882b7ae10ff37"
+    },
+    {
+      "role": "artist",
+      "source": "procedurally authored geometric placeholder, not the original Agent illustration",
+      "license": "MIT",
+      "reference_sha256": "7e30952fb0170234d2dd5ced4ec314b5bdae30111af42d09392d1258863dadb8",
+      "sheet_sha256": "449b6d81406a7476ce3dc977f94a1554d3315d3a98de48e80035a415f160af67"
+    },
+    {
+      "role": "architect",
+      "source": "procedurally authored geometric placeholder, not the original Agent illustration",
+      "license": "MIT",
+      "reference_sha256": "063ba39c134801e287f61091de965019ec068de1e6ac653921c46dc570941fde",
+      "sheet_sha256": "0ae96626d7ca0d18a7ddfcc38974078e5ad4dd248624acec2db32b4788b471ac"
+    },
+    {
+      "role": "tester",
+      "source": "procedurally authored geometric placeholder, not the original Agent illustration",
+      "license": "MIT",
+      "reference_sha256": "c29ef4be2c3c9a539970f40fdf1c12d120d63a79ae2ee90e65416433d184519f",
+      "sheet_sha256": "0346b0717e942acee90f8b20506ff505a0f1d37e682a1ca65d22a0231c304208"
+    }
+  ],
+  "meeting": "new geometric placeholder, MIT",
+  "original_agent_art": "excluded: no complete redistribution grant found",
+  "original_meeting_video": "excluded: user-supplied media without redistribution grant",
+  "music": "excluded: no redistribution grant",
+  "game_art": "generated on target machine only; no historical game assets included"
+}

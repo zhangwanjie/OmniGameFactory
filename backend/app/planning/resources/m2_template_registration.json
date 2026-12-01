@@ -1,0 +1,19 @@
+{
+  "schema_version": "m2-template-registration-1",
+  "templates": [
+    {
+      "files": {
+        "capability_manifest.json": "b363adc77d26415393f14209a1217ad5a936f3f42512cef8f353dd880782ff1e",
+        "game/config/game-config.json": "1d4fd81e904b1bbb9f5df0ecea2c5ca3c9cb17e952532960bb3d45bd79ae25a3",
+        "game/schemas/game-config.schema.json": "f85f0e3aa3375e6373d79b7ef860018df0c328ed87848f32f108f7df357dbda3",
+        "game/src/entities/PlayerController.js": "d84a8ca23b108d83295ba60e522d9914f5f6f9d8ef64d01c3a8dc197a88ebf02",
+        "game/src/main.js": "423abb2329dc7ebfe984c9b2846da3f6daf102c934a98dd9fa4ed842304ab227",
+        "game/src/scenes/BootScene.js": "834c07999dcf4353dbb1029186bb3039f2dd3c669e0b3e1e222aec278677abe3",
+        "game/src/scenes/GameScene.js": "9b3f11e8e25430898a5e850ee1fbabb4e6c0b472ab51256e4f31ccaaac2f9e14",
+        "manifest.json": "f6b0f18cc6365091af6c334e2aa01fee8c48da734c990f5c2d87cc171e2af793"
+      },
+      "genre_id": "side_scroller_shooter",
+      "relative_path": "templates/side_scroller_shooter/0.1.1"
+    }
+  ]
+}

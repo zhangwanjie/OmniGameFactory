@@ -1,0 +1,336 @@
+{
+  "$id": "ogf://schemas/side-scroller-shooter/asset-manifest-1.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assets": {
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "additionalProperties": false,
+          "properties": {
+            "animations": {
+              "type": "object"
+            },
+            "frameCount": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "frameHeight": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "frameWidth": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "key": {
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+              "type": "string"
+            },
+            "path": {
+              "pattern": "^/assets/generated/[a-zA-Z0-9_./-]+$",
+              "type": "string"
+            },
+            "scale": {
+              "maximum": 4,
+              "minimum": 0.1,
+              "type": "number"
+            },
+            "type": {
+              "enum": [
+                "image",
+                "spritesheet"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "path"
+          ],
+          "type": "object"
+        },
+        "enemyBasic": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "spritesheet"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "animations": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "run": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "end": {
+                            "maximum": 63,
+                            "minimum": 1,
+                            "type": "integer"
+                          },
+                          "frameRate": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 60,
+                            "type": "number"
+                          },
+                          "repeat": {
+                            "const": -1
+                          },
+                          "start": {
+                            "maximum": 63,
+                            "minimum": 0,
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "end",
+                          "frameRate",
+                          "repeat"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "run"
+                    ],
+                    "type": "object"
+                  },
+                  "frameCount": {
+                    "maximum": 64,
+                    "minimum": 2,
+                    "type": "integer"
+                  },
+                  "frameHeight": {
+                    "maximum": 2048,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "frameWidth": {
+                    "maximum": 2048,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "path": {
+                    "pattern": "^/assets/generated/[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*\\.png$"
+                  }
+                },
+                "required": [
+                  "frameWidth",
+                  "frameHeight",
+                  "frameCount",
+                  "animations",
+                  "sha256"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "animations": {
+              "type": "object"
+            },
+            "frameCount": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "frameHeight": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "frameWidth": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "key": {
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+              "type": "string"
+            },
+            "path": {
+              "pattern": "^/assets/generated/[a-zA-Z0-9_./-]+$",
+              "type": "string"
+            },
+            "scale": {
+              "maximum": 4,
+              "minimum": 0.1,
+              "type": "number"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "image",
+                "spritesheet"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "path"
+          ],
+          "type": "object"
+        },
+        "ground": {
+          "additionalProperties": false,
+          "properties": {
+            "animations": {
+              "type": "object"
+            },
+            "frameCount": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "frameHeight": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "frameWidth": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "key": {
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+              "type": "string"
+            },
+            "path": {
+              "pattern": "^/assets/generated/[a-zA-Z0-9_./-]+$",
+              "type": "string"
+            },
+            "scale": {
+              "maximum": 4,
+              "minimum": 0.1,
+              "type": "number"
+            },
+            "type": {
+              "enum": [
+                "image",
+                "spritesheet"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "path"
+          ],
+          "type": "object"
+        },
+        "playerRun": {
+          "additionalProperties": false,
+          "properties": {
+            "animations": {
+              "type": "object"
+            },
+            "frameCount": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "frameHeight": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "frameWidth": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "key": {
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+              "type": "string"
+            },
+            "path": {
+              "pattern": "^/assets/generated/[a-zA-Z0-9_./-]+$",
+              "type": "string"
+            },
+            "scale": {
+              "maximum": 4,
+              "minimum": 0.1,
+              "type": "number"
+            },
+            "type": {
+              "enum": [
+                "image",
+                "spritesheet"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "path"
+          ],
+          "type": "object"
+        },
+        "projectile": {
+          "additionalProperties": false,
+          "properties": {
+            "animations": {
+              "type": "object"
+            },
+            "frameCount": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "frameHeight": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "frameWidth": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "key": {
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+              "type": "string"
+            },
+            "path": {
+              "pattern": "^/assets/generated/[a-zA-Z0-9_./-]+$",
+              "type": "string"
+            },
+            "scale": {
+              "maximum": 4,
+              "minimum": 0.1,
+              "type": "number"
+            },
+            "type": {
+              "enum": [
+                "image",
+                "spritesheet"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "path"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "schemaVersion": {
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "assets"
+  ],
+  "title": "Side-Scroller Shooter Asset Manifest",
+  "type": "object"
+}

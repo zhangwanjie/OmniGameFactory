@@ -1,0 +1,17 @@
+{
+  "status": "SOURCE_PACKAGED_STATIC_REVIEW_ONLY",
+  "execution_tests_run": 0,
+  "models_or_tokenizer_calls": 0,
+  "runtime_services_changed": false,
+  "internal_import_or_ast_issues": [],
+  "json_parse_issues": [],
+  "hardcoded_original_host_paths": [],
+  "credential_like_patterns": [],
+  "forbidden_payload_files": [],
+  "files_over_100MiB": [],
+  "registered_host_template_hash_mismatches": [],
+  "literal_js_import_missing": [],
+  "reachable_python_files": 94,
+  "excluded_python_files": 88,
+  "limitations": "Static source/data inspection only. No application imports, installs, tests, models, browser, builds, or clean-host verification."
+}

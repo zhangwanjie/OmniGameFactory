@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <title>Side-Scroller Shooter Template</title>
+    <style>
+      :root { color-scheme: dark; background: #0b1220; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; background: #0b1220; color: #e2e8f0; }
+      body { display: grid; place-items: center; font-family: Arial, sans-serif; }
+      main { width: min(100vw, 1100px); padding: 16px; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+      h1 { margin: 0; font-size: 18px; letter-spacing: .04em; }
+      p { margin: 0; color: #94a3b8; font-size: 12px; }
+      #game-root { width: 100%; min-height: 260px; overflow: hidden; border: 1px solid #334155; border-radius: 12px; background: #101827; }
+      #game-root canvas { display: block; max-width: 100%; margin: 0 auto; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>SIDE-SCROLLER SHOOTER</h1>
+        <p>Phaser 3.90.0 · OGF template prototype</p>
+      </header>
+      <div id="game-root"></div>
+    </main>
+    <script src="./game.js"></script>
+  </body>
+</html>

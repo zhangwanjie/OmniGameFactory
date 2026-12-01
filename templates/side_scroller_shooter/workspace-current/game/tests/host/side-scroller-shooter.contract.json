@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "side_scroller_shooter",
+  "templateVersion": "0.1.0",
+  "testPackId": "side_scroller_shooter_core_v1",
+  "executionMode": "host_owned_playwright_in_isolated_browser",
+  "testHook": {
+    "enabledBy": "query_parameter",
+    "query": "ogf_test=1",
+    "global": "window.__OGF_GAME__",
+    "readOnlyMethods": [
+      "getSnapshot",
+      "getEvents"
+    ]
+  },
+  "requiredCases": [
+    {
+      "caseId": "SSS-BOOT-001",
+      "purpose": "Game scene starts and exposes a valid initial snapshot",
+      "assertions": [
+        "gameStatus == playing",
+        "player.active == true",
+        "bootErrors is empty",
+        "runtimeErrors is empty"
+      ]
+    },
+    {
+      "caseId": "SSS-INPUT-002",
+      "purpose": "Right input changes player world X",
+      "actions": [
+        "hold D for 500ms"
+      ],
+      "assertions": [
+        "player.x increases by at least 20"
+      ]
+    },
+    {
+      "caseId": "SSS-JUMP-003",
+      "purpose": "Jump input produces upward movement from a grounded state",
+      "actions": [
+        "wait until player.grounded",
+        "press Space"
+      ],
+      "assertions": [
+        "player.y decreases during the jump"
+      ]
+    },
+    {
+      "caseId": "SSS-SHOOT-004",
+      "purpose": "Holding fire creates projectile events",
+      "actions": [
+        "hold J for 700ms"
+      ],
+      "assertions": [
+        "event type player_shot exists"
+      ]
+    },
+    {
+      "caseId": "SSS-COMBAT-005",
+      "purpose": "Projectile can damage and defeat a walker enemy",
+      "actions": [
+        "face the enemy",
+        "hold fire until enemy_defeated or timeout"
+      ],
+      "assertions": [
+        "enemy_hit event exists",
+        "enemy_defeated event exists"
+      ]
+    },
+    {
+      "caseId": "SSS-DAMAGE-006",
+      "purpose": "Contact with a walker reduces player health",
+      "actions": [
+        "approach a live walker without shooting"
+      ],
+      "assertions": [
+        "player_damaged event exists",
+        "player.health decreases"
+      ]
+    },
+    {
+      "caseId": "SSS-EXIT-007",
+      "purpose": "Reaching the configured exit completes the game",
+      "actions": [
+        "navigate to configured exitX"
+      ],
+      "assertions": [
+        "gameStatus == won",
+        "game_won event exists"
+      ]
+    },
+    {
+      "caseId": "SSS-LOSS-008",
+      "purpose": "Health depletion ends the game",
+      "actions": [
+        "receive contact damage until health reaches zero"
+      ],
+      "assertions": [
+        "gameStatus == lost",
+        "game_lost event exists"
+      ]
+    },
+    {
+      "caseId": "SSS-RESTART-009",
+      "purpose": "R restarts a terminal game",
+      "actions": [
+        "reach won or lost state",
+        "press R"
+      ],
+      "assertions": [
+        "gameStatus == playing",
+        "player.health == player.maxHealth"
+      ]
+    }
+  ],
+  "stabilityChecks": [
+    "No uncaught pageerror",
+    "No unhandled promise rejection",
+    "No required asset request failure",
+    "No unbounded event-log growth",
+    "No game soft-lock during the configured continuous-play interval"
+  ],
+  "notes": [
+    "This contract is a test specification, not evidence of a passing test run.",
+    "The host must register and maintain these tests. The model cannot edit this file or the host test runner.",
+    "The exact test sequence and timeouts should be calibrated against the integrated Factory browser harness."
+  ]
+}

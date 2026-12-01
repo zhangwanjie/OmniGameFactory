@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "side_scroller_shooter",
+  "templateVersion": "0.1.2+m3r12b.candidate",
+  "gameTypeId": "side_scroller_action",
+  "displayName": "2D 横版射击",
+  "engine": {
+    "name": "Phaser",
+    "version": "3.90.0"
+  },
+  "runtime": "javascript-esm",
+  "entryPoint": "src/main.js",
+  "configPath": "config/game-config.json",
+  "assetManifestPath": "config/asset-manifest.json",
+  "capabilities": [
+    "move_left_right",
+    "jump",
+    "continuous_projectile_fire",
+    "walker_enemy",
+    "projectile_enemy_collision",
+    "player_contact_damage",
+    "health_and_score",
+    "horizontal_camera_follow",
+    "reach_exit_win_condition",
+    "health_depleted_lose_condition",
+    "restart_after_terminal_state",
+    "shared_enemy_run_spritesheet"
+  ],
+  "unsupportedFeatures": [
+    "multiplayer",
+    "networked_gameplay",
+    "3d",
+    "inventory",
+    "skill_tree",
+    "boss_phase_ai",
+    "procedural_level_generation",
+    "arbitrary_enemy_behavior"
+  ],
+  "assetSlots": [
+    "playerRun",
+    "enemyBasic",
+    "background",
+    "ground",
+    "projectile"
+  ],
+  "testHook": {
+    "queryParameter": "ogf_test=1",
+    "globalName": "__OGF_GAME__",
+    "readOnly": true,
+    "methods": [
+      "getSnapshot",
+      "getEvents"
+    ]
+  },
+  "status": "template_prototype_not_factory_production_enabled"
+}

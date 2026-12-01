@@ -1,0 +1,12 @@
+{
+  "python": "3.12.3",
+  "node": "22.22.2",
+  "docker": "28.5.1",
+  "ffmpeg": "6.1.1",
+  "comfy_commit": "7cee3ceb1a35503172e0dfb8dbdbdedee2aba8aa",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "torchaudio": "2.11.0+cu130",
+  "provenance": "Read-only installed distribution metadata and existing source-ready manifest; no commands installed or tested this environment",
+  "new_host_validated": false
+}

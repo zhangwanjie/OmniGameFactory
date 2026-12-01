@@ -1,0 +1,64 @@
+{
+  "contract_id": "fixture-two-actions",
+  "contract_version": "1.0.0",
+  "fixture_only": true,
+  "base_template": {
+    "template_id": "offline_fixture_platformer",
+    "template_version": "fixture-only-1",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "candidate_version": "offline_fixture_two_actions",
+  "role": "player",
+  "top_level_slot": "playerRun",
+  "actions": [
+    {
+      "action_id": "idle",
+      "required": true,
+      "production": "video",
+      "output": "sprite_sheet",
+      "loop": true,
+      "target_frames": 8,
+      "fps": 12,
+      "frame_width": 48,
+      "frame_height": 60,
+      "ground_baseline": 58,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "load_key": "ogf-player-idle",
+      "reference_required": true,
+      "motion": "Standing still in side view facing right, slight breathing and subtle natural cloth and hair flutter. No walking, running, attacks or firing. Preserve the exact approved character and equipment. Do not add ribbons or clothing that do not exist in the reference.",
+      "runtime": {
+        "selector": "grounded_stationary",
+        "priority": 1,
+        "overlay_ms": 0
+      }
+    },
+    {
+      "action_id": "run",
+      "required": true,
+      "production": "existing_asset",
+      "output": "sprite_sheet",
+      "loop": true,
+      "target_frames": 8,
+      "fps": 12,
+      "frame_width": 48,
+      "frame_height": 60,
+      "ground_baseline": 58,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "load_key": "ogf-player-run",
+      "reference_required": false,
+      "motion": "Reuse the existing approved Run sheet without any generation.",
+      "runtime": {
+        "selector": "grounded_moving",
+        "priority": 2,
+        "overlay_ms": 0
+      },
+      "reuse_slot": "playerRun"
+    }
+  ]
+}

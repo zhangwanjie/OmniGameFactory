@@ -1,0 +1,19 @@
+{
+  "policy_version": "m1-1.0.0",
+  "questionnaire_version": "1.0.0",
+  "planning_enabled": [
+    "side_scroller_shooter"
+  ],
+  "production_enabled": false,
+  "template_version": "0.1.1+m0.1.candidate",
+  "baseline_source_sha256": "960e08a346e22dffcaad24449c83df078d56d94a6debfe21e29af41ee1e27445",
+  "baseline_browser_run_id": "061939ed5ff34d8e9473b5b8d1efcf29",
+  "reference_catalog": [],
+  "asset_catalog": [],
+  "disabled_options": {
+    "sh_asset_source": {
+      "reference": "参考图登记目录尚未开放",
+      "existing_asset": "合规素材目录尚未开放"
+    }
+  }
+}

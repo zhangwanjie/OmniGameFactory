@@ -1,0 +1,31 @@
+{
+  "content": {
+    "title": "未命名横版射击游戏",
+    "template_ref": {
+      "template_id": "side_scroller_shooter",
+      "template_version": "0.1.2+m3r12b.candidate"
+    },
+    "asset_requirements": {
+      "playerRun": {
+        "visual_brief": {
+          "identity": "用户将在当前流程定义角色",
+          "style": "简洁2D卡通",
+          "body_form": "由本轮需求确定",
+          "appearance": "由本轮需求确定",
+          "head_or_hair": "由本轮需求确定",
+          "clothing": "由本轮需求确定",
+          "weapon_appearance": "本轮确认的一把射击武器",
+          "primary_color": "由本轮需求确定",
+          "secondary_color": "由本轮需求确定"
+        }
+      },
+      "background": {
+        "visual_brief": "由本轮需求确定"
+      }
+    }
+  },
+  "content_sha256": "7e4576f7ac7900aa6f335b38b9001fc55ce0a7e1191dddd486058365bd18a7e7",
+  "design_id": "distribution-template-defaults",
+  "version": 1,
+  "status": "TEMPLATE_DEFAULTS_NOT_USER_APPROVED"
+}

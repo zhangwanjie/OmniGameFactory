@@ -1,0 +1,10 @@
+[
+  {"id":"BODY01","name":"orb initializes with visible laboratory HUD and a dynamic bounded body","acceptance":["AC001"]},
+  {"id":"BODY02","name":"right arrow moves right","acceptance":["AC002"]},
+  {"id":"BODY03","name":"left arrow moves left","acceptance":["AC002"]},
+  {"id":"BODY04","name":"up arrow moves up","acceptance":["AC002"]},
+  {"id":"BODY05","name":"down arrow moves down","acceptance":["AC002"]},
+  {"id":"BODY06","name":"simultaneous opposing arrows cancel motion","acceptance":["AC003"]},
+  {"id":"BODY07","name":"releasing keyboard stops the body","acceptance":["AC003"]},
+  {"id":"BODY08","name":"continuous movement remains inside the physical world boundary","acceptance":["AC004"]}
+]

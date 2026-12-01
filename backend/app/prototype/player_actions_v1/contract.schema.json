@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ogf://prototype/player-action-contract-1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "fixture_only",
+    "base_template",
+    "candidate_version",
+    "role",
+    "top_level_slot",
+    "actions"
+  ],
+  "properties": {
+    "contract_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "fixture_only": {
+      "type": "boolean"
+    },
+    "base_template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_version",
+        "source_sha256"
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "template_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "candidate_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "role": {
+      "const": "player"
+    },
+    "top_level_slot": {
+      "const": "playerRun"
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id",
+          "required",
+          "production",
+          "output",
+          "loop",
+          "target_frames",
+          "fps",
+          "frame_width",
+          "frame_height",
+          "ground_baseline",
+          "pivot",
+          "load_key",
+          "reference_required",
+          "motion",
+          "runtime"
+        ],
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "production": {
+            "enum": [
+              "existing_asset",
+              "video",
+              "image"
+            ]
+          },
+          "output": {
+            "enum": [
+              "sprite_sheet",
+              "single_png"
+            ]
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "target_frames": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "fps": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "frame_width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2048
+          },
+          "frame_height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2048
+          },
+          "ground_baseline": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2048
+          },
+          "pivot": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "load_key": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "reference_required": {
+            "type": "boolean"
+          },
+          "reuse_slot": {
+            "const": "playerRun"
+          },
+          "motion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000
+          },
+          "runtime": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "selector",
+              "priority",
+              "overlay_ms"
+            ],
+            "properties": {
+              "selector": {
+                "enum": [
+                  "grounded_stationary",
+                  "grounded_moving",
+                  "airborne",
+                  "projectile_created"
+                ]
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "overlay_ms": {
+                "enum": [
+                  0,
+                  80,
+                  100,
+                  120
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

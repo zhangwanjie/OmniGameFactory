@@ -1,0 +1,112 @@
+{
+  "contract_id": "side-scroller-shooter-player-actions-v1",
+  "contract_version": "1.0.0",
+  "fixture_only": false,
+  "base_template": {
+    "template_id": "side_scroller_shooter",
+    "template_version": "0.1.2+m3r12b.candidate",
+    "source_sha256": "b2346bf7c131a948dd28002ad3809eada9b83084030a37d7e8815021821cef25"
+  },
+  "candidate_version": "0.2.0+player-actions.candidate",
+  "role": "player",
+  "top_level_slot": "playerRun",
+  "actions": [
+    {
+      "action_id": "idle",
+      "required": true,
+      "production": "video",
+      "output": "sprite_sheet",
+      "loop": true,
+      "target_frames": 8,
+      "fps": 12,
+      "frame_width": 48,
+      "frame_height": 60,
+      "ground_baseline": 58,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "load_key": "ogf-player-idle",
+      "reference_required": true,
+      "motion": "Standing still in side view facing right, slight breathing and subtle natural cloth and hair flutter. No walking, running, attacks or firing. Preserve the exact approved character and equipment. Do not add ribbons or clothing that do not exist in the reference.",
+      "runtime": {
+        "selector": "grounded_stationary",
+        "priority": 1,
+        "overlay_ms": 0
+      }
+    },
+    {
+      "action_id": "run",
+      "required": true,
+      "production": "existing_asset",
+      "output": "sprite_sheet",
+      "loop": true,
+      "target_frames": 8,
+      "fps": 12,
+      "frame_width": 48,
+      "frame_height": 60,
+      "ground_baseline": 58,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "load_key": "ogf-player-run",
+      "reference_required": false,
+      "motion": "Reuse the existing approved Run sheet without any generation.",
+      "runtime": {
+        "selector": "grounded_moving",
+        "priority": 2,
+        "overlay_ms": 0
+      },
+      "reuse_slot": "playerRun"
+    },
+    {
+      "action_id": "jump",
+      "required": true,
+      "production": "video",
+      "output": "sprite_sheet",
+      "loop": true,
+      "target_frames": 8,
+      "fps": 12,
+      "frame_width": 48,
+      "frame_height": 60,
+      "ground_baseline": 58,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "load_key": "ogf-player-jump",
+      "reference_required": true,
+      "motion": "Airborne pose in side view facing right, bent legs and existing coat fabric streaming strongly backward to the left. Cloth movement substantially stronger than idle. Stable camera and scale, no running or shooting, no new costume or accessories.",
+      "runtime": {
+        "selector": "airborne",
+        "priority": 3,
+        "overlay_ms": 0
+      }
+    },
+    {
+      "action_id": "shoot",
+      "required": true,
+      "production": "video",
+      "output": "single_png",
+      "loop": false,
+      "target_frames": 1,
+      "fps": 0,
+      "frame_width": 48,
+      "frame_height": 60,
+      "ground_baseline": 58,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "load_key": "ogf-player-shoot",
+      "reference_required": true,
+      "motion": "One character in a natural side-view firing stance facing right, existing compact gun held level to the right, complete body stable with a clearly readable aiming pose. Preserve exact approved face, hair, outfit and weapon. Host extracts one pose frame; no new weapons or props.",
+      "runtime": {
+        "selector": "projectile_created",
+        "priority": 4,
+        "overlay_ms": 100
+      }
+    }
+  ]
+}

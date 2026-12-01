@@ -1,0 +1,8 @@
+[
+  {"id":"AIR01","name":"flight deck initializes a visible dynamic aircraft","acceptance":["AC001"]},
+  {"id":"AIR02","name":"Right arrow moves aircraft right","acceptance":["AC002"]},
+  {"id":"AIR03","name":"Left arrow moves aircraft left","acceptance":["AC002"]},
+  {"id":"AIR04","name":"opposing arrows maintain stationary horizontal Body","acceptance":["AC003"]},
+  {"id":"AIR05","name":"releasing input stops aircraft motion","acceptance":["AC003"]},
+  {"id":"AIR06","name":"continuous Right input stops actual Body edge at right world boundary","acceptance":["AC004"]}
+]

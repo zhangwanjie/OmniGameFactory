@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ogf:phase340:template-capability-1.0.0",
+  "title": "template-capability-1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "genre_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+    },
+    "template_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+    },
+    "template_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "development_status": {
+      "enum": [
+        "existing_verified_candidate",
+        "planned"
+      ]
+    },
+    "production_enabled": {
+      "const": false
+    },
+    "fixed_architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "physics": {
+          "type": "string",
+          "minLength": 1
+        },
+        "game_loop": {
+          "type": "string",
+          "minLength": 1
+        },
+        "controller": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scene_management": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state_management": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "engine",
+        "physics",
+        "game_loop",
+        "controller",
+        "collision",
+        "scene_management",
+        "state_management"
+      ]
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "feature_id": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "implementation_status": {
+            "enum": [
+              "implemented",
+              "planned",
+              "unsupported"
+            ]
+          },
+          "verification_status": {
+            "enum": [
+              "browser_verified",
+              "source_only",
+              "not_verified"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "feature_id",
+          "name",
+          "implementation_status",
+          "verification_status",
+          "evidence_ids"
+        ]
+      }
+    },
+    "configurable_parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "parameter_id": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+          },
+          "pointer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_schema": {
+            "type": "object"
+          },
+          "default_value": {},
+          "verification_status": {
+            "enum": [
+              "baseline_verified",
+              "source_only",
+              "planned"
+            ]
+          },
+          "editable": {
+            "type": "boolean"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "uniqueItems": true
+          },
+          "transform": {
+            "enum": [
+              "identity",
+              "difficulty_preset_v1"
+            ]
+          }
+        },
+        "required": [
+          "parameter_id",
+          "pointer",
+          "value_schema",
+          "default_value",
+          "verification_status",
+          "editable",
+          "evidence_ids",
+          "transform"
+        ]
+      }
+    },
+    "fixed_parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "parameter_id": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+          },
+          "pointer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_schema": {
+            "type": "object"
+          },
+          "default_value": {},
+          "verification_status": {
+            "enum": [
+              "baseline_verified",
+              "source_only",
+              "planned"
+            ]
+          },
+          "editable": {
+            "type": "boolean"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "uniqueItems": true
+          },
+          "transform": {
+            "enum": [
+              "identity",
+              "difficulty_preset_v1"
+            ]
+          }
+        },
+        "required": [
+          "parameter_id",
+          "pointer",
+          "value_schema",
+          "default_value",
+          "verification_status",
+          "editable",
+          "evidence_ids",
+          "transform"
+        ]
+      }
+    },
+    "asset_slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slot_id": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+          },
+          "allowed_types": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "image",
+                "spritesheet"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "required_for_production": {
+            "type": "boolean"
+          },
+          "implementation_status": {
+            "enum": [
+              "implemented",
+              "planned"
+            ]
+          },
+          "runtime_verified": {
+            "type": "boolean"
+          },
+          "asset_brief_fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "render_contract": {
+            "type": "object"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "slot_id",
+          "allowed_types",
+          "required_for_production",
+          "implementation_status",
+          "runtime_verified",
+          "asset_brief_fields",
+          "render_contract",
+          "evidence_ids"
+        ]
+      }
+    },
+    "verified_extension_interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "interface_id": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limits": {
+            "type": "object"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "production_available": {
+            "const": false
+          }
+        },
+        "required": [
+          "interface_id",
+          "scope",
+          "limits",
+          "evidence_ids",
+          "production_available"
+        ]
+      }
+    },
+    "fixed_rules": {
+      "type": "object"
+    },
+    "prohibited_customizations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "validation_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regression_test_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+      },
+      "uniqueItems": true
+    },
+    "legacy_identity": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "implementation_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "genre_id",
+    "template_id",
+    "template_version",
+    "development_status",
+    "production_enabled",
+    "fixed_architecture",
+    "features",
+    "configurable_parameters",
+    "fixed_parameters",
+    "asset_slots",
+    "verified_extension_interfaces",
+    "fixed_rules",
+    "prohibited_customizations",
+    "validation_profile",
+    "regression_test_profile",
+    "evidence_ids",
+    "legacy_identity",
+    "implementation_gaps"
+  ]
+}

@@ -1,0 +1,2179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ogf:game-design-input:2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "design_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "design_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "genre_id": {
+      "const": "side_scroller_shooter"
+    },
+    "compatibility_receipt": {
+      "type": "object"
+    },
+    "confirmation_receipt": {
+      "type": "object"
+    },
+    "production_enabled": {
+      "const": false
+    },
+    "input_version": {
+      "const": "GameDesignInputV2"
+    },
+    "template_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+        },
+        "template_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_tree_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "capability_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "questionnaire_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "template_id",
+        "template_version",
+        "source_tree_sha256",
+        "capability_sha256",
+        "questionnaire_sha256"
+      ]
+    },
+    "normalized_content": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "genre_id": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "template_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "template_id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "template_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_tree_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "capability_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "questionnaire_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "template_id",
+            "template_version",
+            "source_tree_sha256",
+            "capability_sha256",
+            "questionnaire_sha256"
+          ]
+        },
+        "raw_inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "question_id": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+              },
+              "value": {},
+              "source": {
+                "enum": [
+                  "user",
+                  "host_default",
+                  "model_proposal"
+                ]
+              },
+              "answer_revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "question_id",
+              "value",
+              "source",
+              "answer_revision"
+            ]
+          }
+        },
+        "normalized_config": {
+          "$ref": "#/$defs/legacy_config"
+        },
+        "value_origins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {},
+              "origin": {
+                "enum": [
+                  "user",
+                  "template_default",
+                  "host_preset",
+                  "model_proposal"
+                ]
+              },
+              "source_question_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confirmed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "pointer",
+              "value",
+              "origin",
+              "source_question_id",
+              "confirmed"
+            ]
+          }
+        },
+        "asset_requirements": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "playerRun": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "slot_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+                },
+                "brief": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "subject": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "appearance": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "clothing": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "world_theme": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "style": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "palette": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "reference": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "source_mode": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "selected_asset": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": []
+                },
+                "asset_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "expected_type": {
+                  "enum": [
+                    "image",
+                    "spritesheet"
+                  ]
+                },
+                "confirmed": {
+                  "type": "boolean"
+                },
+                "visual_brief": {
+                  "type": "object"
+                },
+                "source_description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "render_requirements": {
+                  "type": "object"
+                },
+                "template_slot_reference": {
+                  "type": "object"
+                },
+                "generation_status": {
+                  "const": "not_started"
+                }
+              },
+              "required": [
+                "slot_id",
+                "brief",
+                "asset_id",
+                "required",
+                "expected_type",
+                "confirmed",
+                "visual_brief",
+                "source_description",
+                "render_requirements",
+                "template_slot_reference",
+                "generation_status"
+              ]
+            },
+            "enemyBasic": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "slot_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+                },
+                "brief": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "subject": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "appearance": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "clothing": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "world_theme": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "style": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "palette": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "reference": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "source_mode": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "selected_asset": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": []
+                },
+                "asset_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "expected_type": {
+                  "enum": [
+                    "image",
+                    "spritesheet"
+                  ]
+                },
+                "confirmed": {
+                  "type": "boolean"
+                },
+                "visual_brief": {
+                  "type": "object"
+                },
+                "source_description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "render_requirements": {
+                  "type": "object"
+                },
+                "template_slot_reference": {
+                  "type": "object"
+                },
+                "generation_status": {
+                  "const": "not_started"
+                }
+              },
+              "required": [
+                "slot_id",
+                "brief",
+                "asset_id",
+                "required",
+                "expected_type",
+                "confirmed",
+                "visual_brief",
+                "source_description",
+                "render_requirements",
+                "template_slot_reference",
+                "generation_status"
+              ]
+            },
+            "background": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "slot_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+                },
+                "brief": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "subject": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "appearance": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "clothing": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "world_theme": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "style": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "palette": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "reference": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "source_mode": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "selected_asset": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": []
+                },
+                "asset_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "expected_type": {
+                  "enum": [
+                    "image",
+                    "spritesheet"
+                  ]
+                },
+                "confirmed": {
+                  "type": "boolean"
+                },
+                "visual_brief": {
+                  "type": "object"
+                },
+                "source_description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "render_requirements": {
+                  "type": "object"
+                },
+                "template_slot_reference": {
+                  "type": "object"
+                },
+                "generation_status": {
+                  "const": "not_started"
+                }
+              },
+              "required": [
+                "slot_id",
+                "brief",
+                "asset_id",
+                "required",
+                "expected_type",
+                "confirmed",
+                "visual_brief",
+                "source_description",
+                "render_requirements",
+                "template_slot_reference",
+                "generation_status"
+              ]
+            },
+            "ground": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "slot_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+                },
+                "brief": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "subject": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "appearance": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "clothing": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "world_theme": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "style": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "palette": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "reference": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "source_mode": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "selected_asset": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": []
+                },
+                "asset_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "expected_type": {
+                  "enum": [
+                    "image",
+                    "spritesheet"
+                  ]
+                },
+                "confirmed": {
+                  "type": "boolean"
+                },
+                "visual_brief": {
+                  "type": "object"
+                },
+                "source_description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "render_requirements": {
+                  "type": "object"
+                },
+                "template_slot_reference": {
+                  "type": "object"
+                },
+                "generation_status": {
+                  "const": "not_started"
+                }
+              },
+              "required": [
+                "slot_id",
+                "brief",
+                "asset_id",
+                "required",
+                "expected_type",
+                "confirmed",
+                "visual_brief",
+                "source_description",
+                "render_requirements",
+                "template_slot_reference",
+                "generation_status"
+              ]
+            },
+            "projectile": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "slot_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+                },
+                "brief": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "subject": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "appearance": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "clothing": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "world_theme": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "style": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "palette": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "reference": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "source_mode": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "selected_asset": {
+                      "type": [
+                        "string",
+                        "object",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": []
+                },
+                "asset_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "expected_type": {
+                  "enum": [
+                    "image",
+                    "spritesheet"
+                  ]
+                },
+                "confirmed": {
+                  "type": "boolean"
+                },
+                "visual_brief": {
+                  "type": "object"
+                },
+                "source_description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "render_requirements": {
+                  "type": "object"
+                },
+                "template_slot_reference": {
+                  "type": "object"
+                },
+                "generation_status": {
+                  "const": "not_started"
+                }
+              },
+              "required": [
+                "slot_id",
+                "brief",
+                "asset_id",
+                "required",
+                "expected_type",
+                "confirmed",
+                "visual_brief",
+                "source_description",
+                "render_requirements",
+                "template_slot_reference",
+                "generation_status"
+              ]
+            }
+          },
+          "required": [
+            "playerRun",
+            "enemyBasic",
+            "background",
+            "ground",
+            "projectile"
+          ]
+        },
+        "requested_features": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+          },
+          "uniqueItems": true
+        },
+        "unresolved_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issue_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "issue_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "severity": {
+                "enum": [
+                  "error",
+                  "warning"
+                ]
+              },
+              "source_question_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resolution": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blocking": {
+                "type": "boolean"
+              },
+              "raw_requirement": {}
+            },
+            "required": [
+              "issue_id",
+              "issue_type",
+              "severity",
+              "source_question_id",
+              "description",
+              "resolution",
+              "blocking",
+              "raw_requirement"
+            ]
+          }
+        },
+        "setting_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hero": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scene": {
+              "type": "string",
+              "minLength": 1
+            },
+            "enemies": {
+              "type": "string",
+              "minLength": 1
+            },
+            "weapons": {
+              "type": "string",
+              "minLength": 1
+            },
+            "level": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rules": {
+              "type": "string",
+              "minLength": 1
+            },
+            "difficulty": {
+              "type": "string",
+              "minLength": 1
+            },
+            "art_style": {
+              "type": "string",
+              "minLength": 1
+            },
+            "clothing": {
+              "type": "string",
+              "minLength": 1
+            },
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "hero",
+            "scene",
+            "enemies",
+            "weapons",
+            "level",
+            "rules",
+            "difficulty",
+            "art_style",
+            "clothing",
+            "items"
+          ]
+        },
+        "template_defaults_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "normalization_version": {
+          "const": "sss-normalization-v2"
+        },
+        "template_config_mapping": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source_question_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "capability_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "transform": {
+                "type": "string",
+                "minLength": 1
+              },
+              "applied": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "source_question_id",
+              "capability_id",
+              "target",
+              "transform",
+              "applied"
+            ]
+          }
+        },
+        "asset_mapping": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source_question_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "capability_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "transform": {
+                "type": "string",
+                "minLength": 1
+              },
+              "applied": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "source_question_id",
+              "capability_id",
+              "target",
+              "transform",
+              "applied"
+            ]
+          }
+        },
+        "layout_proposal": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "genre_id",
+        "title",
+        "template_ref",
+        "raw_inputs",
+        "normalized_config",
+        "value_origins",
+        "asset_requirements",
+        "requested_features",
+        "unresolved_items",
+        "setting_summary",
+        "template_defaults_sha256",
+        "normalization_version",
+        "template_config_mapping",
+        "asset_mapping",
+        "layout_proposal"
+      ]
+    },
+    "raw_inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+          },
+          "value": {},
+          "source": {
+            "enum": [
+              "user",
+              "host_default",
+              "model_proposal"
+            ]
+          },
+          "answer_revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "question_id",
+          "value",
+          "source",
+          "answer_revision"
+        ]
+      }
+    },
+    "value_origins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pointer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {},
+          "origin": {
+            "enum": [
+              "user",
+              "template_default",
+              "host_preset",
+              "model_proposal"
+            ]
+          },
+          "source_question_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confirmed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pointer",
+          "value",
+          "origin",
+          "source_question_id",
+          "confirmed"
+        ]
+      }
+    },
+    "asset_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "playerRun": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "slot_id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "brief": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "subject": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "appearance": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "clothing": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "world_theme": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "style": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "palette": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "reference": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "source_mode": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "selected_asset": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "required": []
+            },
+            "asset_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "expected_type": {
+              "enum": [
+                "image",
+                "spritesheet"
+              ]
+            },
+            "confirmed": {
+              "type": "boolean"
+            },
+            "visual_brief": {
+              "type": "object"
+            },
+            "source_description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "render_requirements": {
+              "type": "object"
+            },
+            "template_slot_reference": {
+              "type": "object"
+            },
+            "generation_status": {
+              "const": "not_started"
+            }
+          },
+          "required": [
+            "slot_id",
+            "brief",
+            "asset_id",
+            "required",
+            "expected_type",
+            "confirmed",
+            "visual_brief",
+            "source_description",
+            "render_requirements",
+            "template_slot_reference",
+            "generation_status"
+          ]
+        },
+        "enemyBasic": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "slot_id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "brief": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "subject": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "appearance": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "clothing": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "world_theme": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "style": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "palette": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "reference": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "source_mode": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "selected_asset": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "required": []
+            },
+            "asset_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "expected_type": {
+              "enum": [
+                "image",
+                "spritesheet"
+              ]
+            },
+            "confirmed": {
+              "type": "boolean"
+            },
+            "visual_brief": {
+              "type": "object"
+            },
+            "source_description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "render_requirements": {
+              "type": "object"
+            },
+            "template_slot_reference": {
+              "type": "object"
+            },
+            "generation_status": {
+              "const": "not_started"
+            }
+          },
+          "required": [
+            "slot_id",
+            "brief",
+            "asset_id",
+            "required",
+            "expected_type",
+            "confirmed",
+            "visual_brief",
+            "source_description",
+            "render_requirements",
+            "template_slot_reference",
+            "generation_status"
+          ]
+        },
+        "background": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "slot_id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "brief": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "subject": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "appearance": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "clothing": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "world_theme": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "style": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "palette": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "reference": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "source_mode": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "selected_asset": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "required": []
+            },
+            "asset_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "expected_type": {
+              "enum": [
+                "image",
+                "spritesheet"
+              ]
+            },
+            "confirmed": {
+              "type": "boolean"
+            },
+            "visual_brief": {
+              "type": "object"
+            },
+            "source_description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "render_requirements": {
+              "type": "object"
+            },
+            "template_slot_reference": {
+              "type": "object"
+            },
+            "generation_status": {
+              "const": "not_started"
+            }
+          },
+          "required": [
+            "slot_id",
+            "brief",
+            "asset_id",
+            "required",
+            "expected_type",
+            "confirmed",
+            "visual_brief",
+            "source_description",
+            "render_requirements",
+            "template_slot_reference",
+            "generation_status"
+          ]
+        },
+        "ground": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "slot_id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "brief": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "subject": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "appearance": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "clothing": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "world_theme": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "style": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "palette": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "reference": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "source_mode": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "selected_asset": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "required": []
+            },
+            "asset_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "expected_type": {
+              "enum": [
+                "image",
+                "spritesheet"
+              ]
+            },
+            "confirmed": {
+              "type": "boolean"
+            },
+            "visual_brief": {
+              "type": "object"
+            },
+            "source_description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "render_requirements": {
+              "type": "object"
+            },
+            "template_slot_reference": {
+              "type": "object"
+            },
+            "generation_status": {
+              "const": "not_started"
+            }
+          },
+          "required": [
+            "slot_id",
+            "brief",
+            "asset_id",
+            "required",
+            "expected_type",
+            "confirmed",
+            "visual_brief",
+            "source_description",
+            "render_requirements",
+            "template_slot_reference",
+            "generation_status"
+          ]
+        },
+        "projectile": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "slot_id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_.-]*$"
+            },
+            "brief": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "subject": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "appearance": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "clothing": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "world_theme": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "style": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "palette": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "reference": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "source_mode": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "selected_asset": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "required": []
+            },
+            "asset_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "expected_type": {
+              "enum": [
+                "image",
+                "spritesheet"
+              ]
+            },
+            "confirmed": {
+              "type": "boolean"
+            },
+            "visual_brief": {
+              "type": "object"
+            },
+            "source_description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "render_requirements": {
+              "type": "object"
+            },
+            "template_slot_reference": {
+              "type": "object"
+            },
+            "generation_status": {
+              "const": "not_started"
+            }
+          },
+          "required": [
+            "slot_id",
+            "brief",
+            "asset_id",
+            "required",
+            "expected_type",
+            "confirmed",
+            "visual_brief",
+            "source_description",
+            "render_requirements",
+            "template_slot_reference",
+            "generation_status"
+          ]
+        }
+      },
+      "required": [
+        "playerRun",
+        "enemyBasic",
+        "background",
+        "ground",
+        "projectile"
+      ]
+    },
+    "template_config_mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_question_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "transform": {
+            "type": "string",
+            "minLength": 1
+          },
+          "applied": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source_question_id",
+          "capability_id",
+          "target",
+          "transform",
+          "applied"
+        ]
+      }
+    },
+    "asset_mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_question_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "transform": {
+            "type": "string",
+            "minLength": 1
+          },
+          "applied": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source_question_id",
+          "capability_id",
+          "target",
+          "transform",
+          "applied"
+        ]
+      }
+    },
+    "questionnaire_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "questionnaire_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "questionnaire_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "questionnaire_snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "context_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "session_id",
+        "revision",
+        "questionnaire_id",
+        "questionnaire_version",
+        "questionnaire_snapshot_sha256",
+        "context_sha256"
+      ]
+    },
+    "value_origin_confirmations": {
+      "type": "object",
+      "additionalProperties": {
+        "const": true
+      }
+    }
+  },
+  "required": [
+    "design_id",
+    "design_version",
+    "content_sha256",
+    "genre_id",
+    "compatibility_receipt",
+    "confirmation_receipt",
+    "production_enabled",
+    "input_version",
+    "template_reference",
+    "normalized_content",
+    "raw_inputs",
+    "value_origins",
+    "asset_requirements",
+    "template_config_mapping",
+    "asset_mapping",
+    "questionnaire_source",
+    "value_origin_confirmations"
+  ],
+  "$defs": {
+    "legacy_config": {
+      "title": "Side-Scroller Shooter Game Config",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "gameTypeId",
+        "templateId",
+        "title",
+        "viewport",
+        "world",
+        "player",
+        "level",
+        "enemies",
+        "winCondition",
+        "loseCondition"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "gameTypeId": {
+          "const": "side_scroller_action"
+        },
+        "templateId": {
+          "const": "side_scroller_shooter"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "viewport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height",
+            "backgroundColor"
+          ],
+          "properties": {
+            "width": {
+              "const": 960
+            },
+            "height": {
+              "const": 540
+            },
+            "backgroundColor": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            }
+          }
+        },
+        "world": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "groundY",
+            "gravityY",
+            "exitX"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 960,
+              "maximum": 10000
+            },
+            "groundY": {
+              "type": "integer",
+              "minimum": 300,
+              "maximum": 520
+            },
+            "gravityY": {
+              "type": "number",
+              "minimum": 100,
+              "maximum": 2000
+            },
+            "exitX": {
+              "type": "integer",
+              "minimum": 500,
+              "maximum": 9999
+            }
+          }
+        },
+        "player": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "spawnX",
+            "spawnY",
+            "speed",
+            "jumpVelocity",
+            "maxHealth",
+            "fireCooldownMs",
+            "projectileSpeed",
+            "projectileDamage",
+            "invulnerabilityMs",
+            "displayWidth",
+            "displayHeight"
+          ],
+          "properties": {
+            "spawnX": {
+              "type": "number",
+              "minimum": 0
+            },
+            "spawnY": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 540
+            },
+            "speed": {
+              "type": "number",
+              "minimum": 100,
+              "maximum": 500
+            },
+            "jumpVelocity": {
+              "type": "number",
+              "minimum": 250,
+              "maximum": 900
+            },
+            "maxHealth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "fireCooldownMs": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 1000
+            },
+            "projectileSpeed": {
+              "type": "number",
+              "minimum": 250,
+              "maximum": 1200
+            },
+            "projectileDamage": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "invulnerabilityMs": {
+              "type": "integer",
+              "minimum": 250,
+              "maximum": 2000
+            },
+            "displayWidth": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 128
+            },
+            "displayHeight": {
+              "type": "integer",
+              "minimum": 24,
+              "maximum": 160
+            }
+          }
+        },
+        "level": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "platforms"
+          ],
+          "properties": {
+            "platforms": {
+              "type": "array",
+              "maxItems": 30,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]{1,40}$"
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 100,
+                    "maximum": 500
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 50,
+                    "maximum": 600
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 12,
+                    "maximum": 60
+                  }
+                }
+              }
+            }
+          }
+        },
+        "enemies": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "archetype",
+              "x",
+              "y",
+              "health",
+              "speed",
+              "contactDamage",
+              "score"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,40}$"
+              },
+              "archetype": {
+                "const": "walker"
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 540
+              },
+              "health": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              },
+              "speed": {
+                "type": "number",
+                "minimum": 20,
+                "maximum": 180
+              },
+              "contactDamage": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "score": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              }
+            }
+          }
+        },
+        "controls": {
+          "type": "object"
+        },
+        "winCondition": {
+          "const": "reach_exit"
+        },
+        "loseCondition": {
+          "const": "health_depleted"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "roles": {
+    "planner": {
+      "path": "assets/agent_planner_idle_v1.png",
+      "sha256": "45184147e6668c71e50496971033f4bf55f3b4f29d7f560aa31decf237141401",
+      "version": 1,
+      "character_reference_sha256": "45184147e6668c71e50496971033f4bf55f3b4f29d7f560aa31decf237141401"
+    },
+    "artist": {
+      "path": "assets/agent_artist_idle_v1.png",
+      "sha256": "7e30952fb0170234d2dd5ced4ec314b5bdae30111af42d09392d1258863dadb8",
+      "version": 1,
+      "character_reference_sha256": "7e30952fb0170234d2dd5ced4ec314b5bdae30111af42d09392d1258863dadb8"
+    },
+    "architect": {
+      "path": "assets/agent_architect_idle_v1.png",
+      "sha256": "063ba39c134801e287f61091de965019ec068de1e6ac653921c46dc570941fde",
+      "version": 1,
+      "character_reference_sha256": "063ba39c134801e287f61091de965019ec068de1e6ac653921c46dc570941fde"
+    },
+    "tester": {
+      "path": "assets/agent_tester_idle_v1.png",
+      "sha256": "c29ef4be2c3c9a539970f40fdf1c12d120d63a79ae2ee90e65416433d184519f",
+      "version": 1,
+      "character_reference_sha256": "c29ef4be2c3c9a539970f40fdf1c12d120d63a79ae2ee90e65416433d184519f"
+    }
+  },
+  "source_kind": "distribution_placeholders"
+}

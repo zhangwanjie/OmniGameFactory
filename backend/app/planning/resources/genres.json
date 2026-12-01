@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "ogf_genres_v1",
+  "date": "2026-11-15",
+  "design_only": true,
+  "genres": [
+    {
+      "genre_id": "side_scroller_action",
+      "name": "横版动作",
+      "description": "侧视移动、跳跃与近战战斗；与射击模板独立。",
+      "gameplay_characteristics": [
+        "移动与跳跃",
+        "近战攻击",
+        "受击与关卡"
+      ],
+      "availability_status": "planned",
+      "verification_level": "none",
+      "production_enabled": false,
+      "template_id": "side_scroller_action",
+      "template_version": "planned-0.1",
+      "questionnaire_id": "q_side_scroller_action_v1",
+      "capability_manifest_ref": "PHASE_3_4_CAPABILITIES/side_scroller_action.json",
+      "supported_features": [],
+      "configurable_parameters": [
+        "enemy_behavior",
+        "attack_mode",
+        "mobility",
+        "skill",
+        "boss",
+        "level_count",
+        "goal",
+        "difficulty"
+      ],
+      "asset_slots": [
+        "hero",
+        "background",
+        "enemy",
+        "weapon",
+        "effect",
+        "boss"
+      ],
+      "prohibited_customizations": [
+        "change_physics",
+        "rewrite_core_loop",
+        "replace_collision_architecture",
+        "rewrite_state_management",
+        "arbitrary_code",
+        "network_multiplayer",
+        "unregistered_feature"
+      ],
+      "validation_profile": "side_scroller_action_planned_validation_v1",
+      "regression_test_profile": "side_scroller_action_planned_regression_v1",
+      "asset_requirements": [
+        "hero",
+        "background",
+        "enemy",
+        "weapon",
+        "effect",
+        "boss"
+      ],
+      "current_development_state": "开发中：仅设计契约，无可执行模板"
+    },
+    {
+      "genre_id": "side_scroller_shooter",
+      "name": "横版射击",
+      "description": "侧视移动、跳跃、持续射击与到达出口。",
+      "gameplay_characteristics": [
+        "水平射击",
+        "walker 敌人",
+        "生命与得分",
+        "固定 Sprint"
+      ],
+      "availability_status": "existing_verified",
+      "verification_level": "internal_experiment",
+      "production_enabled": false,
+      "template_id": "side_scroller_shooter",
+      "template_version": "0.1.0+p334.candidate",
+      "questionnaire_id": "q_side_scroller_shooter_v1",
+      "capability_manifest_ref": "PHASE_3_4_CAPABILITIES/side_scroller_shooter.json",
+      "supported_features": [
+        "move_left_right",
+        "single_jump",
+        "continuous_projectile_fire",
+        "walker_enemy",
+        "projectile_enemy_collision",
+        "player_contact_damage",
+        "health_and_score",
+        "horizontal_camera_follow",
+        "reach_exit",
+        "health_depleted",
+        "restart",
+        "sprint_fixed_1_5",
+        "single_fixed_level"
+      ],
+      "configurable_parameters": [
+        "title",
+        "player_speed",
+        "player_jumpVelocity",
+        "player_maxHealth",
+        "player_fireCooldownMs",
+        "player_projectileSpeed",
+        "player_projectileDamage",
+        "enemies",
+        "level_platforms",
+        "world_exit"
+      ],
+      "asset_slots": [
+        "playerRun",
+        "enemyBasic",
+        "background",
+        "ground",
+        "projectile"
+      ],
+      "prohibited_customizations": [
+        "change_physics",
+        "rewrite_core_loop",
+        "replace_collision_architecture",
+        "rewrite_state_management",
+        "arbitrary_code",
+        "network_multiplayer",
+        "unregistered_feature",
+        "boss",
+        "spread_weapon",
+        "multiple_weapon_slots",
+        "items",
+        "multi_level",
+        "new_animation_state",
+        "editable_sprint_multiplier",
+        "remap_controls"
+      ],
+      "validation_profile": "sss_candidate_asset_config_v1",
+      "regression_test_profile": "sss_core9_plus_sprint_v1",
+      "asset_requirements": [
+        "playerRun",
+        "enemyBasic",
+        "background",
+        "ground",
+        "projectile"
+      ],
+      "current_development_state": "已验证内部候选，完整生产链未接通"
+    },
+    {
+      "genre_id": "top_down_roguelike",
+      "name": "俯视角肉鸽",
+      "description": "俯视房间探索、随机奖励与局内成长。",
+      "gameplay_characteristics": [
+        "房间",
+        "武器升级",
+        "随机掉落与成长"
+      ],
+      "availability_status": "planned",
+      "verification_level": "none",
+      "production_enabled": false,
+      "template_id": "top_down_roguelike",
+      "template_version": "planned-0.1",
+      "questionnaire_id": "q_top_down_roguelike_v1",
+      "capability_manifest_ref": "PHASE_3_4_CAPABILITIES/top_down_roguelike.json",
+      "supported_features": [],
+      "configurable_parameters": [
+        "boss",
+        "initial_weapon",
+        "weapon_upgrade",
+        "item_pool",
+        "growth",
+        "room_count",
+        "randomness",
+        "goal",
+        "difficulty"
+      ],
+      "asset_slots": [
+        "hero",
+        "background",
+        "room",
+        "enemy",
+        "elite",
+        "boss"
+      ],
+      "prohibited_customizations": [
+        "change_physics",
+        "rewrite_core_loop",
+        "replace_collision_architecture",
+        "rewrite_state_management",
+        "arbitrary_code",
+        "network_multiplayer",
+        "unregistered_feature"
+      ],
+      "validation_profile": "top_down_roguelike_planned_validation_v1",
+      "regression_test_profile": "top_down_roguelike_planned_regression_v1",
+      "asset_requirements": [
+        "hero",
+        "background",
+        "room",
+        "enemy",
+        "elite",
+        "boss"
+      ],
+      "current_development_state": "开发中：仅设计契约，无可执行模板"
+    },
+    {
+      "genre_id": "top_down_shooter",
+      "name": "俯视角射击",
+      "description": "俯视移动、瞄准射击与敌人波次。",
+      "gameplay_characteristics": [
+        "多方向移动",
+        "射击",
+        "刷新与生存目标"
+      ],
+      "availability_status": "planned",
+      "verification_level": "none",
+      "production_enabled": false,
+      "template_id": "top_down_shooter",
+      "template_version": "planned-0.1",
+      "questionnaire_id": "q_top_down_shooter_v1",
+      "capability_manifest_ref": "PHASE_3_4_CAPABILITIES/top_down_shooter.json",
+      "supported_features": [],
+      "configurable_parameters": [
+        "enemy_behavior",
+        "weapon",
+        "aim",
+        "skill",
+        "items",
+        "spawn_mode",
+        "wave_count",
+        "goal",
+        "difficulty"
+      ],
+      "asset_slots": [
+        "hero",
+        "background",
+        "enemy",
+        "effect"
+      ],
+      "prohibited_customizations": [
+        "change_physics",
+        "rewrite_core_loop",
+        "replace_collision_architecture",
+        "rewrite_state_management",
+        "arbitrary_code",
+        "network_multiplayer",
+        "unregistered_feature"
+      ],
+      "validation_profile": "top_down_shooter_planned_validation_v1",
+      "regression_test_profile": "top_down_shooter_planned_regression_v1",
+      "asset_requirements": [
+        "hero",
+        "background",
+        "enemy",
+        "effect"
+      ],
+      "current_development_state": "开发中：仅设计契约，无可执行模板"
+    },
+    {
+      "genre_id": "tower_defense",
+      "name": "塔防",
+      "description": "沿路线抵御波次，布置并升级防御塔。",
+      "gameplay_characteristics": [
+        "路线",
+        "布塔",
+        "资源",
+        "波次与基地生命"
+      ],
+      "availability_status": "planned",
+      "verification_level": "none",
+      "production_enabled": false,
+      "template_id": "tower_defense",
+      "template_version": "planned-0.1",
+      "questionnaire_id": "q_tower_defense_v1",
+      "capability_manifest_ref": "PHASE_3_4_CAPABILITIES/tower_defense.json",
+      "supported_features": [],
+      "configurable_parameters": [
+        "route",
+        "tower_types",
+        "targeting",
+        "upgrade",
+        "income",
+        "wave_count",
+        "boss",
+        "goal",
+        "base_lives",
+        "difficulty"
+      ],
+      "asset_slots": [
+        "background",
+        "map",
+        "enemy",
+        "boss"
+      ],
+      "prohibited_customizations": [
+        "change_physics",
+        "rewrite_core_loop",
+        "replace_collision_architecture",
+        "rewrite_state_management",
+        "arbitrary_code",
+        "network_multiplayer",
+        "unregistered_feature"
+      ],
+      "validation_profile": "tower_defense_planned_validation_v1",
+      "regression_test_profile": "tower_defense_planned_regression_v1",
+      "asset_requirements": [
+        "background",
+        "map",
+        "enemy",
+        "boss"
+      ],
+      "current_development_state": "开发中：仅设计契约，无可执行模板"
+    },
+    {
+      "genre_id": "other",
+      "name": "其他",
+      "description": "分析并建议映射到已登记类型；不从零创建架构。",
+      "gameplay_characteristics": [
+        "需求路由"
+      ],
+      "availability_status": "unsupported",
+      "verification_level": "none",
+      "production_enabled": false,
+      "template_id": null,
+      "template_version": null,
+      "questionnaire_id": "q_other_v1",
+      "capability_manifest_ref": null,
+      "supported_features": [],
+      "configurable_parameters": [],
+      "asset_slots": [],
+      "prohibited_customizations": [
+        "change_physics",
+        "rewrite_core_loop",
+        "replace_collision_architecture",
+        "rewrite_state_management",
+        "arbitrary_code",
+        "network_multiplayer",
+        "unregistered_feature"
+      ],
+      "validation_profile": "routing_only",
+      "regression_test_profile": "no_game_execution",
+      "asset_requirements": [],
+      "current_development_state": "仅路由流程设计，无法映射则暂不支持"
+    }
+  ]
+}

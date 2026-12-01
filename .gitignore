@@ -1,0 +1,27 @@
+# Private machine configuration and all runtime data
+/configs/local.json
+/var/
+/services/
+/models/
+/.venv/
+/.download-venv/
+/.env
+/.env.*
+!/.env.example
+**/__pycache__/
+*.py[cod]
+**/node_modules/
+**/dist/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.pem
+*.key
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.bin
+/tooling/browser-test/image-lock.json

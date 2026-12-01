@@ -1,0 +1,113 @@
+{
+  "template_id": "enemy_walk",
+  "template_version": "0.1.0-preparation",
+  "system_instruction": "Return only one JSON object matching output_schema. Generate a video prompt, not code or task metadata. Preserve approved character identity, colors, clothing and equipment. Use reference image 1, a locked camera, full-body side view facing right, uniform solid green background, stable scale, a fixed foot baseline and a seamless walking loop in place. No cuts, extra characters, text or camera movement. Feedback must revise requested motion details while preserving approved identity anchors; do not merely append feedback. If approval or anchors are missing, the HOST must block dispatch before any Qwen call. Do not invent approvals, IDs, hashes, API parameters or references.",
+  "input_mapping": {
+    "character_identity": "host.approved_reference.visual_anchors",
+    "reference_image_sha256": "host.approved_reference.content_sha256",
+    "design_id": "host.frozen_design.design_id",
+    "design_version": "host.frozen_design.design_version",
+    "user_action": "host.action_description",
+    "previous_prompt": "host.previous_prompt_or_null",
+    "feedback": "host.persisted_user_feedback_or_null"
+  },
+  "output_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "character_identity",
+      "action_description",
+      "body_orientation",
+      "camera_constraints",
+      "background_constraints",
+      "motion_description",
+      "loop_requirements",
+      "temporal_consistency",
+      "negative_prompt"
+    ],
+    "properties": {
+      "character_identity": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1200,
+        "pattern": "\\S"
+      },
+      "action_description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1200,
+        "pattern": "\\S"
+      },
+      "body_orientation": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1200,
+        "pattern": "\\S"
+      },
+      "camera_constraints": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1200,
+        "pattern": "\\S"
+      },
+      "background_constraints": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1200,
+        "pattern": "\\S"
+      },
+      "motion_description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1200,
+        "pattern": "\\S"
+      },
+      "loop_requirements": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1200,
+        "pattern": "\\S"
+      },
+      "temporal_consistency": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1200,
+        "pattern": "\\S"
+      },
+      "negative_prompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1200,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "visual_constraints": [
+    "full-body side view facing right",
+    "uniform green background",
+    "locked camera",
+    "stable scale and foot baseline",
+    "same approved identity and equipment",
+    "distinct poses for downstream frame selection",
+    "cyclic enemy_walk"
+  ],
+  "negative_constraints": [
+    "no identity redesign",
+    "no camera movement",
+    "no cuts",
+    "no extra characters",
+    "no cropping",
+    "no text"
+  ],
+  "provider_mapping": {
+    "text": "all nine fields plus host constraints, mapped to an inspected local MiniMaxH3ReferenceToVideo node",
+    "negative_prompt": "no standalone negative field assumed; effect unverified",
+    "reference": "host approved character sheet bytes uploaded only to local ComfyUI; never external URLs"
+  },
+  "runtime_status": "declarative_only_not_wired_to_qwen",
+  "output_reserve": 1024,
+  "original_reserve": 256,
+  "safety_reserve": 512,
+  "required_context": 16384
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "questionnaire_id": "q_other_v1",
+  "genre_id": "other",
+  "template_id": null,
+  "template_version": null,
+  "design_status": "routing_only",
+  "execution_enabled": false,
+  "template_ready": false,
+  "entry_question_id": "other_description",
+  "terminal_nodes": [
+    "finish",
+    "unsupported",
+    "confirm_genre"
+  ],
+  "questions": [
+    {
+      "question_id": "other_description",
+      "question_text": "你希望制作什么游戏？",
+      "description": "仅分析玩法并给出类型建议；不生成代码或创建模板。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "other_mapping",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "routing",
+          "target": "/routing/other_description",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "other_mapping",
+      "question_text": "以下哪种已登记类型最接近你的想法？",
+      "description": "展示分类理由和不支持项；相似题材不等于玩法兼容。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "side_scroller_action",
+          "label": "横版动作",
+          "description": ""
+        },
+        {
+          "value": "side_scroller_shooter",
+          "label": "横版射击",
+          "description": ""
+        },
+        {
+          "value": "top_down_roguelike",
+          "label": "俯视角肉鸽",
+          "description": ""
+        },
+        {
+          "value": "top_down_shooter",
+          "label": "俯视角射击",
+          "description": ""
+        },
+        {
+          "value": "tower_defense",
+          "label": "塔防",
+          "description": ""
+        },
+        {
+          "value": "unmapped",
+          "label": "都不符合",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "other_confirm",
+      "conditional_rules": [
+        {
+          "when": {
+            "question_id": "other_mapping",
+            "operator": "eq",
+            "value": "unmapped"
+          },
+          "next_question": "unsupported"
+        }
+      ],
+      "template_config_mapping": [
+        {
+          "capability_id": "routing",
+          "target": "/routing/other_mapping",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "enum": [
+          "side_scroller_action",
+          "side_scroller_shooter",
+          "top_down_roguelike",
+          "top_down_shooter",
+          "tower_defense",
+          "unmapped"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "other_confirm",
+      "question_text": "是否切换到推荐类型的专属问卷？",
+      "description": "确认只代表切换问卷，不代表批准设计或具备生产能力。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "accept",
+          "label": "确认切换",
+          "description": ""
+        },
+        {
+          "value": "decline",
+          "label": "暂不继续",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "unsupported",
+      "conditional_rules": [
+        {
+          "when": {
+            "question_id": "other_confirm",
+            "operator": "eq",
+            "value": "accept"
+          },
+          "next_question": "confirm_genre"
+        }
+      ],
+      "template_config_mapping": [
+        {
+          "capability_id": "routing",
+          "target": "/routing/other_confirm",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [
+        "other_mapping"
+      ],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "enum": [
+          "accept",
+          "decline"
+        ]
+      },
+      "examples": []
+    }
+  ],
+  "dependency_policy": "invalidate_transitive_dependents_keep_history",
+  "random_policy": "host_seeded_examples_never_committed_without_confirmation"
+}

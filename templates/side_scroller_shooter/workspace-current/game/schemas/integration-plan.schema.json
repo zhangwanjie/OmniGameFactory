@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ogf://schemas/side-scroller-shooter/integration-plan-1.0.0",
+  "title": "Technical Architect Integration Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "templateId",
+    "templateVersion",
+    "gameSpecRef",
+    "configPatch",
+    "assetBindings",
+    "unsupportedRequests",
+    "notes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "templateId": {
+      "const": "side_scroller_shooter"
+    },
+    "templateVersion": {
+      "const": "0.1.0"
+    },
+    "gameSpecRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "designVersion"
+      ],
+      "properties": {
+        "designVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "configPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "player": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "speed": {
+              "type": "number",
+              "minimum": 100,
+              "maximum": 500
+            },
+            "jumpVelocity": {
+              "type": "number",
+              "minimum": 250,
+              "maximum": 900
+            },
+            "maxHealth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "fireCooldownMs": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 1000
+            },
+            "projectileSpeed": {
+              "type": "number",
+              "minimum": 250,
+              "maximum": 1200
+            },
+            "projectileDamage": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          }
+        },
+        "enemies": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "archetype",
+              "x",
+              "y",
+              "health",
+              "speed",
+              "contactDamage",
+              "score"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,40}$"
+              },
+              "archetype": {
+                "const": "walker"
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 540
+              },
+              "health": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              },
+              "speed": {
+                "type": "number",
+                "minimum": 20,
+                "maximum": 180
+              },
+              "contactDamage": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "score": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              }
+            }
+          }
+        }
+      }
+    },
+    "assetBindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "playerRun": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "enemyBasic": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "background": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "ground": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "projectile": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        }
+      }
+    },
+    "unsupportedRequests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request",
+          "reason",
+          "suggestedAlternative"
+        ],
+        "properties": {
+          "request": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "suggestedAlternative": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

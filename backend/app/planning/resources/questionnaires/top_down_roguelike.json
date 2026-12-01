@@ -1,0 +1,653 @@
+{
+  "schema_version": "1.0.0",
+  "questionnaire_id": "q_top_down_roguelike_v1",
+  "genre_id": "top_down_roguelike",
+  "template_id": "top_down_roguelike",
+  "template_version": "planned-0.1",
+  "design_status": "planned_template",
+  "execution_enabled": false,
+  "template_ready": false,
+  "entry_question_id": "top_down_roguelike_hero",
+  "terminal_nodes": [
+    "finish",
+    "unsupported",
+    "confirm_genre"
+  ],
+  "questions": [
+    {
+      "question_id": "top_down_roguelike_hero",
+      "question_text": "冒险者是什么身份和外观？",
+      "description": "未开发模板的设计问题；不能进入生产。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "top_down_roguelike_world",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "hero",
+          "target": "/asset_requirements/hero/brief/appearance",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_world",
+      "question_text": "地下城或世界主题是什么？",
+      "description": "未开发模板的设计问题；不能进入生产。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "top_down_roguelike_room",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "background",
+          "target": "/asset_requirements/background/brief/appearance",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_room",
+      "question_text": "房间环境采用什么风格？",
+      "description": "未开发模板的设计问题；不能进入生产。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "top_down_roguelike_enemy",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "room",
+          "target": "/asset_requirements/room/brief/appearance",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_enemy",
+      "question_text": "普通敌人是什么形象？",
+      "description": "未开发模板的设计问题；不能进入生产。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "top_down_roguelike_elite",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "enemy",
+          "target": "/asset_requirements/enemy/brief/appearance",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_elite",
+      "question_text": "精英敌人希望是什么形象？",
+      "description": "未开发模板的设计问题；不能进入生产。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "top_down_roguelike_boss",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "elite",
+          "target": "/asset_requirements/elite/brief/appearance",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_boss",
+      "question_text": "本局是否包含 Boss？",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "none",
+          "label": "不需要",
+          "description": ""
+        },
+        {
+          "value": "room_guardian",
+          "label": "房间守卫",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "none",
+      "next_question": "top_down_roguelike_boss_detail",
+      "conditional_rules": [
+        {
+          "when": {
+            "question_id": "top_down_roguelike_boss",
+            "operator": "eq",
+            "value": "none"
+          },
+          "next_question": "top_down_roguelike_weapon"
+        }
+      ],
+      "template_config_mapping": [
+        {
+          "capability_id": "boss",
+          "target": "/planned_config/boss",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [
+        "boss"
+      ],
+      "answer_schema": {
+        "enum": [
+          "none",
+          "room_guardian"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_boss_detail",
+      "question_text": "房间守卫 Boss 是什么形象？",
+      "description": "未开发模板的设计问题；不能进入生产。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "top_down_roguelike_weapon",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "boss",
+          "target": "/asset_requirements/boss/brief/appearance",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [
+        "top_down_roguelike_boss"
+      ],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_weapon",
+      "question_text": "选择初始武器类型。",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "blade",
+          "label": "刀剑",
+          "description": ""
+        },
+        {
+          "value": "wand",
+          "label": "法杖",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "blade",
+      "next_question": "top_down_roguelike_upgrades",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "initial_weapon",
+          "target": "/planned_config/initial_weapon",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [
+        "initial_weapon"
+      ],
+      "answer_schema": {
+        "enum": [
+          "blade",
+          "wand"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_upgrades",
+      "question_text": "选择武器升级路线。",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "damage",
+          "label": "伤害",
+          "description": ""
+        },
+        {
+          "value": "projectile_count",
+          "label": "弹数",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "damage",
+      "next_question": "top_down_roguelike_items",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "weapon_upgrade",
+          "target": "/planned_config/weapon_upgrade",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [
+        "weapon_upgrade"
+      ],
+      "answer_schema": {
+        "enum": [
+          "damage",
+          "projectile_count"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_items",
+      "question_text": "选择随机道具池。",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "multiple_choice",
+      "options": [
+        {
+          "value": "heal",
+          "label": "治疗",
+          "description": ""
+        },
+        {
+          "value": "damage",
+          "label": "伤害",
+          "description": ""
+        },
+        {
+          "value": "speed",
+          "label": "速度",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": [
+        "heal"
+      ],
+      "next_question": "top_down_roguelike_growth",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "item_pool",
+          "target": "/planned_config/item_pool",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [
+        "item_pool"
+      ],
+      "answer_schema": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "heal",
+            "damage",
+            "speed"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_growth",
+      "question_text": "选择局内成长方式。",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "room_reward",
+          "label": "房间奖励",
+          "description": ""
+        },
+        {
+          "value": "experience",
+          "label": "经验成长",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "room_reward",
+      "next_question": "top_down_roguelike_rooms",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "growth",
+          "target": "/planned_config/growth",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [
+        "growth"
+      ],
+      "answer_schema": {
+        "enum": [
+          "room_reward",
+          "experience"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_rooms",
+      "question_text": "每局多少个房间？",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "number",
+      "options": [],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": 3,
+      "next_question": "top_down_roguelike_randomness",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "room_count",
+          "target": "/planned_config/room_count",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [
+        "room_count"
+      ],
+      "answer_schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_randomness",
+      "question_text": "选择房间和奖励的随机程度。",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "fixed_seed",
+          "label": "固定种子",
+          "description": ""
+        },
+        {
+          "value": "moderate",
+          "label": "适中随机",
+          "description": ""
+        },
+        {
+          "value": "high",
+          "label": "高随机",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "fixed_seed",
+      "next_question": "top_down_roguelike_goal",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "randomness",
+          "target": "/planned_config/randomness",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [
+        "randomness"
+      ],
+      "answer_schema": {
+        "enum": [
+          "fixed_seed",
+          "moderate",
+          "high"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_goal",
+      "question_text": "选择本局通关目标。",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "clear_rooms",
+          "label": "清理房间",
+          "description": ""
+        },
+        {
+          "value": "defeat_boss",
+          "label": "击败 Boss",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "clear_rooms",
+      "next_question": "top_down_roguelike_difficulty",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "goal",
+          "target": "/planned_config/goal",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {
+        "cross_answer_constraints": [
+          {
+            "when": {
+              "question_id": "top_down_roguelike_goal",
+              "operator": "eq",
+              "value": "defeat_boss"
+            },
+            "requires": {
+              "question_id": "top_down_roguelike_boss",
+              "operator": "not_eq",
+              "value": "none"
+            },
+            "error": "必须先选择已规划的 Boss；当前模板仍未实现，不放行生产。"
+          }
+        ]
+      },
+      "depends_on": [
+        "top_down_roguelike_boss"
+      ],
+      "required_feature_ids": [
+        "goal"
+      ],
+      "answer_schema": {
+        "enum": [
+          "clear_rooms",
+          "defeat_boss"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "top_down_roguelike_difficulty",
+      "question_text": "选择肉鸽难度。",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "gentle",
+          "label": "轻松",
+          "description": ""
+        },
+        {
+          "value": "standard",
+          "label": "标准",
+          "description": ""
+        },
+        {
+          "value": "hard",
+          "label": "困难",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "gentle",
+      "next_question": "finish",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "difficulty",
+          "target": "/planned_config/difficulty",
+          "status": "planned",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [
+        "difficulty"
+      ],
+      "answer_schema": {
+        "enum": [
+          "gentle",
+          "standard",
+          "hard"
+        ]
+      },
+      "examples": []
+    }
+  ],
+  "dependency_policy": "invalidate_transitive_dependents_keep_history",
+  "random_policy": "host_seeded_examples_never_committed_without_confirmation"
+}

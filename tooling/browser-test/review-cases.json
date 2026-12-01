@@ -1,0 +1,5 @@
+[
+  {"id":"RV01","name":"slider initializes with actual dynamic Body and world bounds","acceptance":["AC001"]},
+  {"id":"RV02","name":"right-arrow movement and key-release stop","acceptance":["AC002"]},
+  {"id":"RV03","name":"continuous input reaches the physical world boundary","acceptance":["AC003"]}
+]

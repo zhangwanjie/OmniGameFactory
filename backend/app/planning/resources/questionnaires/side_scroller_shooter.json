@@ -1,0 +1,724 @@
+{
+  "schema_version": "1.0.0",
+  "questionnaire_id": "q_side_scroller_shooter_v1",
+  "genre_id": "side_scroller_shooter",
+  "template_id": "side_scroller_shooter",
+  "template_version": "0.1.0+p334.candidate",
+  "design_status": "ready_for_implementation",
+  "execution_enabled": false,
+  "template_ready": true,
+  "entry_question_id": "sh_title",
+  "terminal_nodes": [
+    "finish",
+    "unsupported",
+    "confirm_genre"
+  ],
+  "questions": [
+    {
+      "question_id": "sh_title",
+      "question_text": "游戏叫什么名字？",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": true,
+      "required": true,
+      "default_value": "Frontier Run",
+      "next_question": "sh_hero",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "title",
+          "target": "/title",
+          "status": "implemented",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {
+        "max_length": 80
+      },
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": [
+        "边境巡行",
+        "星港突围"
+      ]
+    },
+    {
+      "question_id": "sh_hero",
+      "question_text": "主角是什么身份、什么样子？",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": true,
+      "required": true,
+      "default_value": null,
+      "next_question": "sh_clothing",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "playerRun",
+          "target": "/asset_requirements/playerRun/brief/subject",
+          "status": "implemented",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": [
+        "穿梭废墟的侦察员",
+        "守护森林的小机器人"
+      ]
+    },
+    {
+      "question_id": "sh_clothing",
+      "question_text": "主角穿什么服装？",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "sh_style",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "playerRun",
+          "target": "/asset_requirements/playerRun/brief/clothing",
+          "status": "implemented",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [
+        "sh_hero"
+      ],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_style",
+      "question_text": "选择整体美术风格。",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "pixel",
+          "label": "像素",
+          "description": ""
+        },
+        {
+          "value": "flat",
+          "label": "简洁平面",
+          "description": ""
+        },
+        {
+          "value": "cartoon",
+          "label": "卡通",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "pixel",
+      "next_question": "sh_scene",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "playerRun",
+          "target": "/asset_requirements/playerRun/brief/style",
+          "status": "implemented",
+          "transform": "shared_style"
+        },
+        {
+          "capability_id": "enemyBasic",
+          "target": "/asset_requirements/enemyBasic/brief/style",
+          "status": "implemented",
+          "transform": "shared_style"
+        },
+        {
+          "capability_id": "background",
+          "target": "/asset_requirements/background/brief/style",
+          "status": "implemented",
+          "transform": "shared_style"
+        },
+        {
+          "capability_id": "ground",
+          "target": "/asset_requirements/ground/brief/style",
+          "status": "implemented",
+          "transform": "shared_style"
+        },
+        {
+          "capability_id": "projectile",
+          "target": "/asset_requirements/projectile/brief/style",
+          "status": "implemented",
+          "transform": "shared_style"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "enum": [
+          "pixel",
+          "flat",
+          "cartoon"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_scene",
+      "question_text": "关卡发生在什么场景？",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": true,
+      "required": true,
+      "default_value": null,
+      "next_question": "sh_enemy",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "background",
+          "target": "/asset_requirements/background/brief/world_theme",
+          "status": "implemented",
+          "transform": "identity"
+        },
+        {
+          "capability_id": "ground",
+          "target": "/asset_requirements/ground/brief/world_theme",
+          "status": "implemented",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [
+        "sh_style"
+      ],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": [
+        "荒废星港",
+        "机械森林"
+      ]
+    },
+    {
+      "question_id": "sh_enemy",
+      "question_text": "地面巡逻敌人是什么形象？",
+      "description": "仅改变共用敌人外观；行为固定 walker，不增加飞行、远程攻击或 Boss。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "sh_weapon",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "enemyBasic",
+          "target": "/asset_requirements/enemyBasic/brief/appearance",
+          "status": "implemented",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [
+        "sh_style",
+        "sh_scene"
+      ],
+      "required_feature_ids": [
+        "walker_enemy"
+      ],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_weapon",
+      "question_text": "描述主角现有射击武器的外观。",
+      "description": "武器绘制在主角素材中；没有独立武器插槽或换武器机制。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "sh_projectile",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "playerRun",
+          "target": "/asset_requirements/playerRun/brief/appearance",
+          "status": "implemented",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [
+        "sh_hero",
+        "sh_clothing"
+      ],
+      "required_feature_ids": [
+        "continuous_projectile_fire"
+      ],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_projectile",
+      "question_text": "子弹希望是什么外观？",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "sh_asset_source",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "projectile",
+          "target": "/asset_requirements/projectile/brief/appearance",
+          "status": "implemented",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [
+        "sh_style",
+        "sh_weapon"
+      ],
+      "required_feature_ids": [
+        "continuous_projectile_fire"
+      ],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_asset_source",
+      "question_text": "美术从描述开始，还是已有参考或素材？",
+      "description": "这是未来交互的设计；当前没有接通图片生成后端或素材库。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "description",
+          "label": "用文字描述",
+          "description": ""
+        },
+        {
+          "value": "reference",
+          "label": "提供图片参考",
+          "description": ""
+        },
+        {
+          "value": "existing_asset",
+          "label": "选择已有合规素材",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "description",
+      "next_question": "sh_difficulty",
+      "conditional_rules": [
+        {
+          "when": {
+            "question_id": "sh_asset_source",
+            "operator": "eq",
+            "value": "reference"
+          },
+          "next_question": "sh_reference"
+        },
+        {
+          "when": {
+            "question_id": "sh_asset_source",
+            "operator": "eq",
+            "value": "existing_asset"
+          },
+          "next_question": "sh_asset"
+        }
+      ],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "playerRun",
+          "target": "/asset_requirements/playerRun/brief/source_mode",
+          "status": "implemented",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "enum": [
+          "description",
+          "reference",
+          "existing_asset"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_reference",
+      "question_text": "提供主角参考图。",
+      "description": "仅接收主机登记的 reference_id；不接受模型文件路径或远程 URL。",
+      "input_type": "image_reference",
+      "options": [],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "sh_difficulty",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "playerRun",
+          "target": "/asset_requirements/playerRun/brief/reference",
+          "status": "implemented",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [
+        "sh_asset_source",
+        "sh_hero"
+      ],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reference_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "reference_id"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_asset",
+      "question_text": "选择已登记且具有使用权的主角素材。",
+      "description": "未来从主机素材目录选择；目录为空时不能选择该分支。",
+      "input_type": "asset_selection",
+      "options": [],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "sh_difficulty",
+      "conditional_rules": [],
+      "template_config_mapping": [],
+      "asset_mapping": [
+        {
+          "capability_id": "playerRun",
+          "target": "/asset_requirements/playerRun/brief/selected_asset",
+          "status": "implemented",
+          "transform": "identity"
+        }
+      ],
+      "validation_rules": {},
+      "depends_on": [
+        "sh_asset_source",
+        "sh_hero"
+      ],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "asset_id"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_difficulty",
+      "question_text": "选择难度预设。",
+      "description": "只改变已有生命和开火间隔；新预设须重新试玩，不保证整个参数区间可玩。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "gentle",
+          "label": "轻松",
+          "description": ""
+        },
+        {
+          "value": "standard",
+          "label": "标准",
+          "description": ""
+        },
+        {
+          "value": "challenging",
+          "label": "挑战",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "standard",
+      "next_question": "sh_level_mode",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "player_maxHealth",
+          "target": "/player/maxHealth",
+          "status": "implemented",
+          "transform": "difficulty_preset_v1"
+        },
+        {
+          "capability_id": "player_fireCooldownMs",
+          "target": "/player/fireCooldownMs",
+          "status": "implemented",
+          "transform": "difficulty_preset_v1"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "enum": [
+          "gentle",
+          "standard",
+          "challenging"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_level_mode",
+      "question_text": "单关卡布局如何选择？",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "baseline",
+          "label": "保留已验证布局",
+          "description": ""
+        },
+        {
+          "value": "bounded_custom",
+          "label": "调整现有平台和出口",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "baseline",
+      "next_question": "sh_goal",
+      "conditional_rules": [
+        {
+          "when": {
+            "question_id": "sh_level_mode",
+            "operator": "eq",
+            "value": "bounded_custom"
+          },
+          "next_question": "sh_platforms"
+        }
+      ],
+      "template_config_mapping": [
+        {
+          "capability_id": "level_platforms",
+          "target": "/level/platforms",
+          "status": "implemented",
+          "transform": "none"
+        },
+        {
+          "capability_id": "world_exit",
+          "target": "/world/exitX",
+          "status": "implemented",
+          "transform": "none"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [
+        "single_fixed_level"
+      ],
+      "answer_schema": {
+        "enum": [
+          "baseline",
+          "bounded_custom"
+        ]
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_platforms",
+      "question_text": "填写单关卡平台布局。",
+      "description": "文本仅形成结构化平台提案，主机按现有 schema、可达性约束验证，用户再确认。",
+      "input_type": "text",
+      "options": [],
+      "allow_custom_input": true,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": null,
+      "next_question": "sh_exit",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "level_platforms",
+          "target": "/level/platforms",
+          "status": "implemented",
+          "transform": "parse_platform_proposal_v1"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [
+        "sh_level_mode"
+      ],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_exit",
+      "question_text": "出口世界坐标设在哪里？",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "number",
+      "options": [],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": 3420,
+      "next_question": "sh_goal",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "world_exit",
+          "target": "/world/exitX",
+          "status": "implemented",
+          "transform": "identity"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [
+        "sh_level_mode",
+        "sh_platforms"
+      ],
+      "required_feature_ids": [],
+      "answer_schema": {
+        "type": "integer",
+        "minimum": 500,
+        "maximum": 9999
+      },
+      "examples": []
+    },
+    {
+      "question_id": "sh_goal",
+      "question_text": "确认胜利目标为到达出口、失败条件为生命耗尽。",
+      "description": "仅描述当前模板支持的内容；不支持的机制单独反馈，不自动补齐架构。",
+      "input_type": "single_choice",
+      "options": [
+        {
+          "value": "fixed_rules",
+          "label": "确认固定规则",
+          "description": ""
+        }
+      ],
+      "allow_custom_input": false,
+      "allow_random_examples": false,
+      "required": true,
+      "default_value": "fixed_rules",
+      "next_question": "finish",
+      "conditional_rules": [],
+      "template_config_mapping": [
+        {
+          "capability_id": "win_condition",
+          "target": "/winCondition",
+          "status": "implemented",
+          "transform": "none"
+        },
+        {
+          "capability_id": "lose_condition",
+          "target": "/loseCondition",
+          "status": "implemented",
+          "transform": "none"
+        }
+      ],
+      "asset_mapping": [],
+      "validation_rules": {},
+      "depends_on": [],
+      "required_feature_ids": [
+        "reach_exit",
+        "health_depleted"
+      ],
+      "answer_schema": {
+        "enum": [
+          "fixed_rules"
+        ]
+      },
+      "examples": []
+    }
+  ],
+  "dependency_policy": "invalidate_transitive_dependents_keep_history",
+  "random_policy": "host_seeded_examples_never_committed_without_confirmation"
+}

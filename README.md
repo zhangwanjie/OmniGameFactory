@@ -1,381 +1,346 @@
 # 万象游戏工厂 · OmniGame Factory
 
-**OmniGame Factory（万象游戏工厂）** 是一个完全基于本地大模型运行的 **游戏原型生产工作台**。你只需用一句话描述主角、场景、敌人和画风，系统就会通过确定性的工程流水线，将创意逐步转化为策划方案、角色与场景图像、绿幕动作视频与精灵图集，最终组装成可运行的 Phaser 横版射击游戏，并在真实浏览器中完成自动试玩验收后交付体验。
+OmniGame Factory 是面向 **DGX Spark 128 GB** 的本地游戏原型工作台：输入游戏需求，经 Agent 讨论、图片与动作生成、人工审核，组装出可试玩的网页游戏。
 
-整个系统的核心设计理念，不是把所有事情盲目交给大模型自由发挥，而是**在有限的本地算力与统一内存边界内，用确定性的工程护栏（输入规范化、状态机、全局租约、固定游戏模板与真浏览器门禁），把不确定的生成式模型组织成一条可追溯、可断点恢复、人工可控的生产流水线**。
+四位 Agent 共用一个 Qwen 模型，由程序组织角色讨论和工具调用；Z-Image 负责图片，H3 负责视频。
 
-> [!IMPORTANT]
-> **项目定位与当前状态（部署前必读）**
-> 
-> - **源码移植原型，非一键安装包**：本仓库是从 DGX Spark 原型机提取的纯净源码快照（验收状态：`SOURCE_PACKAGED_STATIC_REVIEW_ONLY`）。打包时仅做过静态代码审查，**尚未在第二台机器上执行完整安装、启动、模型调用、构建或测试**。
-> - **分步人工可控**：脚本按步骤拆解供部署者阅读后手动执行；若上游依赖或版本不可用，请直接中止并排查，不要自行替换为其他版本或模型。
-> - **无敏感信息与权重**：本仓库不包含任何模型权重、账号密码、Token、历史对话、旧项目素材、运行数据库或原 Git 历史。
-> - **开源协议**：本项目自有代码采用 [MIT](LICENSE) 协议；涉及的模型与第三方组件遵循各自原协议，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。
+<img src="docs/images/02_pipeline_flow.png" title="" alt="从需求到可试玩游戏" width="1176">
 
----
+自有代码采用 [MIT](LICENSE)，模型及第三方组件遵循各自许可，见 [第三方声明](THIRD_PARTY_NOTICES.md)。仓库不附模型权重。公开版使用可再分发的几何占位角色和会议素材，替换方法见 [素材说明](docs/ASSETS.md)。
 
-## 1. 核心机制与工作流程
+## 1. 部署前检查
 
-![从一句话需求到可试玩游戏](docs/images/02_pipeline_flow.png)
+### 1.1 设备与软件
 
-### 1.1 “四角色圆桌讨论”的真实实现：单模型分阶段调用
+目标系统为 DGX Spark（GB10、128 GB 统一内存）上的 Ubuntu ARM64。其他 GPU、x86 或小内存设备未验证。
 
-![Agent 参与方式](docs/images/01_agent_participation.png)
+以下命令供部署者在目标 DGX 上执行：
 
-在工作台界面上，你会看到四个不同职能的 Agent 角色依次讨论并推进任务。但在工程实现上，**系统并未同时部署四个独立的大语言模型**——在单机统一内存里同时驻留四个大模型是不现实的。
-
-幕后实际只有一套本地 **`Qwen3-Coder-30B-A3B-Instruct-FP8`** 服务。Python 宿主程序负责控制轮次、上下文、调用额度与结果落盘，按固定顺序为模型加载不同角色指令（Skill）完成 **5 轮接力讨论**：
-
-**游戏策划 Agent → 美术 Agent → 技术架构师 Agent → 测试工程师 Agent → 游戏策划 Agent 汇总**
-
-| 角色              | 讨论阶段的职责                  | 进入产线后的实际职责                   |
-| --------------- | ------------------------ | ---------------------------- |
-| **游戏策划 Agent**  | 梳理主角、场景与对战目标，并在第 5 轮汇总方案 | 驱动 Qwen 撰写图片与视频提示词           |
-| **美术 Agent**    | 把控视觉区分、画风统一与素材约束         | 接管 Z-Image 生图与 H3 生视频执行阶段    |
-| **技术架构师 Agent** | 判断需求是否落在当前模板能力范围内，明确集成约束 | 负责素材绑定、独立候选组装与前端构建           |
-| **测试工程师 Agent** | 提前列出验收要点与待验证项            | 执行媒体程序检查与 Playwright 实机浏览器验收 |
-
-- 每一轮讨论都要求模型严格返回**单个合法 JSON 对象**（避免一次输出多段对话“自言自语”），所有请求、响应与 Token 消耗独立落盘。
-- 讨论结束后，四个角色退回待机状态；进入生产后，前端页面的角色工作动画完全由后台真实的进程与任务观察状态驱动，不靠前端动画伪造模型执行。
-
-### 1.2 从输入到交付的确定性护栏
-
-1. **输入确定性规范化（“安检层”）**：提交自然语言需求后，系统会先做一遍规则规范化，消解与当前模板冲突的玩法描述（例如将“多武器切换”映射为模板支持的单武器，将自定义冲刺映射为固定的 `1.5` 倍速 Sprint），同时尽量保留人物、服装、配色和画风要求，并完整记录改写前后的原文与原因。*（注：它是面向固定模板的约束映射，而非能实现任意游戏类型的通用语义引擎。）*
-2. **四类图片生成与逐张审核**：依次产出 **主角设定图**、**主角站立图（Idle）**、**敌人参考图** 和 **背景图**（地面与子弹使用内置确定性模板素材）。每张图单独确认，其中主角设定图会校验是否包含武器，背景图提示词会剥离角色描述防止画面混入人物。修改意见仅重做当前这一张，不影响其他已过审图片。
-3. **四动作绿幕视频与精灵图合成**：基于冻结的参考图，调用 H3 生成 `320 × 320`、22 帧、24 FPS、4 steps 的绿幕参考视频，再由本地 FFmpeg 与 Pillow 抠图抽帧为游戏素材：
-   
-   - **生产顺序**：主角跑动（Run）→ 敌人跑动（Run）→ 主角滞空（Air）→ 主角射击（Shoot）。（站立 Idle 直接复用静态站立图，不生成视频。）
-   
-   - **级联依赖**：主角滞空动作以本轮 **主角 Run 原始 MP4 视频的中间帧（第 12 帧 / 零基索引 11）** 作为参考生成；一旦重做主角 Run，滞空动作必须按新中间帧重新生成与审核。
-   
-   - **交付规格**：当前包内游戏动作单帧为 `120 × 120`，Run 与滞空均为 9 帧 `3 × 3` 精灵图（整图 `360 × 360`），Shoot 为单帧透明姿势图。（前端工作台展示用的 Agent 说话动画采用独立的 `4 × 4` 规格，与游戏素材规格相互独立。）
-4. **“程序警告”与“硬性错误”分离**：轻微画面裁切或噪点会标为警告交由人眼决定；但文件缺失、视频无法解码、SHA256 冲突、调用结果未知或资源恢复失败属于硬性错误，系统会强行阻断流程，无法靠点击“确认”跳过。
-5. **独立候选组装与真浏览器验收**：全部素材确认后，系统仅按本轮登记的资产 SHA 绑定到独立构建目录（绝不跨轮次借用历史图片），复用固定的 **Phaser `3.90.0`** 游戏模板编译打包，再拉起隔离的 **Playwright** 浏览器容器执行实机操作验收（覆盖加载、移动/冲刺、跳跃、射击与子弹、命中/击杀/得分、受伤/生命值、模式规则、失败重开及动作切换等最多 10 项组合检查）。验收通过后才激活本轮试玩链接与构建包下载。
-6. **断点续传与安全重置**：所有步骤、修订号、任务票据与审核收据均持久化在本地，刷新或关闭浏览器不会取消后台任务；所有写操作携带修订号与幂等请求 ID，防止连点或双标签页互相覆盖。点击“重置进程”仅清理本轮工作区素材，**完整流程归档、模板、模型和占位资源均保留**；若后台仍在推理或存在未核实的异常状态，重置会等待安全排空或阻断删除。
-
----
-
-## 2. 系统架构与设计取舍
-
-![18074 工作台与 18073 执行器系统架构](docs/images/03_system_architecture.png)
-
-### 2.1 为什么坚持“文件化状态 + 固定游戏模板”？
-
-- **文件化状态与单通道队列**：系统没有硬套复杂的外部数据库调度框架，而是采用原子写入的 JSON 文件记录流程状态、任务票据与审核收据，并让所有任务（讨论、生图、生动作、组装）在 `18073` 后台的**唯一串行队列**中排队执行，避免多调度器争抢大模型资源。
-- **步骤与执行状态分离**：前端不猜测后台进度，而是如实映射后台状态——区分“排队/运行中”“等待人工确认”“已完成”“失败”“结果未知（`OUTCOME_UNKNOWN`）”“资源恢复失败”和“重置等待”。
-- **固定模板聚焦创意与排障**：玩法骨架锁定在经过验证的横版射击模板中（包含左右移动、`1.5` 倍速 Sprint、跳跃、射击、持续生成敌人、生命值与计分），不强迫 30B 级本地模型从零编写多文件游戏架构。这样既保证了可玩性下限，也能在某一步出错时快速定位是输入、提示词、模型、后处理还是浏览器验收层的问题。当前产出属于**内部试玩原型**，不等同于正式立项冻结（Gate A）或商业级成品。
-
-### 2.2 目录结构
-
-```text
-OmniGameFactory/
-├── backend/app/               # 后台核心：任务生命周期、状态机、问卷与规范校验、媒体处理
-├── tooling/agent-workspace/   # 前端工作台页面（18074 端口）、路由网关与完整流程归档
-├── tooling/image-pipeline-lab/# 队列接口（18073 端口）、持久化队列与唯一执行 Worker
-├── tooling/prototype/         # 图片/视频生成、动作批次处理、游戏组装与验收执行器
-├── tooling/model-lifecycle/   # 模型服务通信、进程状态与内存观测
-├── tooling/game-build/        # 锁定版本的 Phaser + esbuild 游戏构建工具
-├── tooling/browser-test/      # Playwright 浏览器验收脚本、容器隔离策略与依赖锁
-├── templates/                 # 游戏执行模板与前端问卷所需的兼容结构文件
-├── configs/                   # 配置示例、ComfyUI 工作流模板、模型文件清单与空白基线
-├── assets/                    # 发布版内置占位素材的来源说明
-├── deploy/                    # 分步部署脚本与服务启停入口
-└── docs/                      # 架构、模型、运维、已知限制、静态核对文档及系统配图
+```bash
+uname -m
+cat /etc/os-release
+python3.12 --version
+python3.12 -m venv --help
+python3.12 -m ensurepip --version
+node --version
+npm --version
+git --version
+ffmpeg -version
+ffprobe -version
+nvidia-smi
+docker version
+docker info --format '{{json .Runtimes}}'
+systemctl --user show-environment
+loginctl show-user "$(id -un)" -p Linger
+ss -ltn '( sport = :18073 or sport = :18074 or sport = :8001 or sport = :8188 or sport = :8189 )'
 ```
 
-### 2.3 关于模板文件名与占位素材的说明
+| 检查项         | 预期结果与不满足时的处理                                                  |
+| ----------- | ------------------------------------------------------------- |
+| 系统架构        | `uname -m` 为 `aarch64`；系统为目标 Ubuntu ARM64 环境                  |
+| Python      | Python 3.12，`venv` 与 `ensurepip` 可用；缺失时先按目标系统的软件源补齐           |
+| Node、媒体工具   | Node 22 系列、npm、Git、FFmpeg、ffprobe 可执行；来源环境版本见下方链接             |
+| NVIDIA 驱动   | `nvidia-smi` 正常识别 GB10；该结果不代表容器 GPU 已可用                       |
+| Docker      | 当前用户可访问 Docker 服务；GPU 容器运行支持另需 NVIDIA Container Toolkit。      |
+| 用户级 systemd | `show-environment` 正常返回，不能出现连接用户总线失败；不要通过改成 root 服务绕过         |
+| 退出登录后运行     | `Linger=yes` 是用户服务跨登出运行的条件之一，不等于应用已开机自启；若为 `no`，先与管理员确认长期运行方式 |
+| 端口          | `ss` 结果除标题外应为空；有占用时先确认所属程序，不直接杀进程或修改本包端口                      |
 
-1. **为什么 `configs/seed/` 下有 `*_v5.json` 文件？**
-   这些文件名是为了兼容现有代码读取接口而保留的，**内部数据是全新的空白/默认模板**，并非原机“Frontier Run V5”项目的数据，也不包含任何历史角色设定或人工批准收据。实际的角色与审核记录都在你运行工作台后实时生成。
-2. **为什么界面上的 Agent 角色显示为几何图形？**
-   原系统中的 Agent 立绘、办公室背景、会议视频及 BGM 因缺少完整的公开再分发授权，未随本源码包分发。本包已替换为明确标注的 **MIT 协议几何占位图形与占位会议动画**（状态联动逻辑完全保留）。如果你拥有自有版权素材，可按 [素材说明](docs/ASSETS.md) 自行替换。
+参考环境为 Python 3.12.3、Node 22.22.2、Docker 28.5.1、FFmpeg 6.1.1。依赖依据见 [环境版本](docs/ENVIRONMENT_VERSIONS.json) 和 [已知限制](docs/KNOWN_GAPS.md)。
 
----
+### 1.2 存储与网络
 
-## 3. 硬件、系统与基础环境准备
+建议至少预留 **200 GiB** 可用空间，并为下载缓存、容器解压、构建及持续增长的流程归档留出额外余量。Z-Image 权重约 20.69 GB，H3 组件约 44.43 GB，此外还有完整 Qwen 权重、两套 Python 环境和容器镜像。
 
-### 硬件与系统基线
+```bash
+df -hT "$HOME"
+df -ih "$HOME"
+docker info --format '{{.DockerRootDir}}'
+```
 
-- **目标设备**：运行 **Ubuntu ARM64** 的 **NVIDIA DGX Spark（GB10，128 GB 统一内存）**。
-- **兼容性说明**：本项目面向该统一内存架构编写，**不保证**在普通 x86 主机、其他型号 GPU 或小内存机器上正常运行。
-- **原机参考版本**（仅作来源记录，详见 [ENVIRONMENT_VERSIONS.json](docs/ENVIRONMENT_VERSIONS.json)）：Python `3.12.3`、Node `22.22.2`、Docker `28.5.1`、FFmpeg `6.1.1`、PyTorch `2.11.0+cu130`。
+对计划使用的数据盘和 Docker Root Dir 所在文件系统分别执行 `df -hT`，确认挂载点、空闲空间、inode 和当前用户写权限。
 
-### 部署前需自行就绪的软件
+安装需要访问 GitHub、Python/PyTorch 软件源、npm、ModelScope、NVIDIA NGC 和 Microsoft 容器仓库，内网或代理环境应先确认这些来源可达。
 
-- 正常可用的 NVIDIA 驱动、Docker、NVIDIA Container Toolkit，以及当前用户的 GPU 容器运行权限。
-- `python3.12`（含 `venv` 和 `pip`）、`git`、`node` / `npm`、`ffmpeg` / `ffprobe`。
-- 正常工作的用户级 systemd 会话（`systemctl --user`）——模型服务以当前用户身份运行，**无需以 `root` 运行应用**。
-- 支持以**非 root 用户**运行浏览器验收容器，且系统允许其预设的沙箱安全策略（不要通过关闭沙箱来绕过报错）。
-- **磁盘空间**：建议预留至少 **200 GiB** 可用空间（用于存放模型权重、容器镜像、两套 ComfyUI 环境及运行产物），并在下载前后始终保持文件系统 **至少 20% 的空闲空间**。其中 Z-Image 的 3 个权重约 `20.69 GB`，H3 的 5 个组件合计 `44,426,778,471` 字节（约 `41.38 GiB`），此外还需容纳 Qwen 权重与 Docker 镜像，完整列表见 [模型部署](docs/MODELS.md)。
-
-### 拉取代码与初始化 Python 环境
-
-> [!TIP]
-> 请将项目放置在**路径中不含空格和英文逗号**的目录（避免 systemd 参数与容器挂载路径解析出错）。以下示例以 `$HOME/omnigame-factory` 为例。
+## 2. 获取源码与配置路径
 
 ```bash
 git clone https://github.com/zhangwanjie/OmniGameFactory.git "$HOME/omnigame-factory"
 cd "$HOME/omnigame-factory"
-
-# 复制并编辑本地配置（仅修改路径等本地项，切勿填写密码或 API 密钥）
 cp configs/example.json configs/local.json
+```
 
-# 创建主应用虚拟环境并安装基础依赖
+后续命令均在仓库根目录执行。`cp` 只用于首次安装；已有 `local.json` 时直接编辑，不覆盖本机配置。路径避免空格、逗号和引号，以免服务参数及容器挂载解析出错。
+
+`configs/local.json` 的结构如下。默认可直接沿用；如使用其他位置，请在安装前调整 `paths`，其他字段保留示例值。
+
+```json
+{
+  "schema": "ogf-dgx-deployment-1",
+  "ports": {"workspace": 18074, "queue": 18073, "qwen": 8001, "zimage": 8188, "h3": 8189},
+  "paths": {
+    "data": "var",
+    "models": "~/ogf-models",
+    "zimage": "services/zimage",
+    "h3": "services/h3"
+  },
+  "units": {
+    "zimage_turbo": "ogf-share-zimage.service",
+    "h3_ref2va_int8": "ogf-share-h3.service"
+  },
+  "qwen_container_name": "ogf-share-qwen-16k",
+  "qwen_image": "nvcr.io/nvidia/vllm:26.01-py3",
+  "comfy_commit": "7cee3ceb1a35503172e0dfb8dbdbdedee2aba8aa",
+  "memory_floor_bytes": 4294967296
+}
+```
+
+| 配置             | 实际用途                                               |
+| -------------- | -------------------------------------------------- |
+| `paths.data`   | 任务、素材、归档、日志及本机身份登记；默认 `var/`                       |
+| `paths.models` | **仅 Qwen** 下载到其下的 `qwen-coder-16k/`                |
+| `paths.zimage` | Z-Image 的 ComfyUI、venv、输入输出与 `modelscope-repo/` 权重 |
+| `paths.h3`     | H3 的 ComfyUI、venv、输入输出与 `modelscope-repo/` 权重      |
+| `units`        | 当前用户的两个 systemd 服务名称；必须与其他安装区分                     |
+| `ports`        | 本版本固定为示例中的五个端口，改值会被配置校验拒绝                          |
+
+例如，**确认 `/mnt/ogf-data` 是已挂载、可写的大容量磁盘后**，可以只将 `paths` 改为：
+
+```json
+"paths": {
+  "data": "/mnt/ogf-data/ogf/var",
+  "models": "/mnt/ogf-data/ogf/models",
+  "zimage": "/mnt/ogf-data/ogf/services/zimage",
+  "h3": "/mnt/ogf-data/ogf/services/h3"
+}
+```
+
+该片段替换原 `paths` 对象，不能当作完整 JSON 文件。也可用 `OGF_CONFIG` 指定配置文件绝对路径，此后每次部署和启停都必须使用同一配置。
+
+## 3. 分步安装
+
+### 3.1 安装应用依赖
+
+前置条件：基础环境检查通过，配置路径确定。
+
+```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r deploy/requirements/app.txt
 ```
 
-如果上述锁定版本在你的 ARM64 软件源中无法安装，请立即停止并记录报错，**不要擅自升级为“最新版”**，相关限制见 [已知限制](docs/KNOWN_GAPS.md)。
+成功标志是虚拟环境创建、pip 安装正常结束。若缺少锁定版本或 ARM64 轮子，保存 pip 报错及失败包名询问AI解决，不要盲目整体升级依赖版本。
 
----
-
-## 4. 本地配置与端口说明
-
-`configs/local.json` 仅作用于当前机器（已在 `.gitignore` 中排除，不会提交到 Git）。也可以通过环境变量 `OGF_CONFIG` 指定该配置文件的绝对路径。
-
-| 配置项                      | 默认值                               | 说明                                       |
-| ------------------------ | --------------------------------- | ---------------------------------------- |
-| `data`                   | `var`                             | 相对仓库根目录，存放任务队列、审核记录、流程归档和本机锁文件           |
-| `models`                 | `~/ogf-models`                    | 模型根路径，Qwen 权重需存放在其下的 `qwen-coder-16k` 目录 |
-| `zimage` / `h3`          | `services/zimage` / `services/h3` | Z-Image 与 H3 各自完全独立的 ComfyUI 源码及虚拟环境目录   |
-| `qwen_container_name`    | `ogf-share-qwen-16k`              | 本次新建的 Qwen 专用容器名称                        |
-| `workspace` / `queue`    | `18074` / `18073`                 | 前端工作台网关端口与后台队列接口端口（仅监听 `127.0.0.1`）      |
-| `qwen` / `zimage` / `h3` | `8001` / `8188` / `8189`          | 本地模型服务的内部通信端口                            |
-
-- **端口不可随意更改**：当前版本将上述端口作为服务校验合同的一部分，修改端口会被校验拒绝。请确保部署前没有其他程序占用这 5 个端口。
-- **4 GiB 内存保护阈值**：系统默认设置当可用内存（`MemAvailable`）低于 `4 GiB`（`4,294,967,296` 字节）时触发停止保护。
-
----
-
-## 5. 分步部署指南
-
-请严格按以下 **4 个阶段** 顺序执行。
-
-### 第一步：准备 Z-Image 与 H3 服务环境
-
-以下命令会拉取固定 commit 的 ComfyUI 源码（`7cee3ceb1a35503172e0dfb8dbdbdedee2aba8aa`），安装两套相互隔离的 Python 环境，并注册用户级 systemd 服务文件（**此步不会下载权重，也不会启动模型**）：
+### 3.2 准备两个 ComfyUI 环境
 
 ```bash
 .venv/bin/python deploy/setup.py prepare-services
 ```
 
-**机制说明**：
+脚本拉取固定 commit 的 ComfyUI，分别创建 venv，安装 PyTorch `2.11.0+cu130`、torchvision `0.26.0+cu130`、torchaudio `2.11.0+cu130` 及仓库内的约束依赖，然后写入 `~/.config/systemd/user/` 下的服务文件并执行 `daemon-reload`。
 
-- 脚本按官方 PyTorch `cu130` 索引和 ComfyUI 约束文件安装依赖；当前工作流全部基于该版本原生节点（启动时会禁用第三方 custom node 和 API 节点），**请勿自行下载同名第三方节点拼凑缺失的 H3 节点**。
-- 脚本会生成 `ogf-share-zimage.service` 和 `ogf-share-h3.service` 并执行 `daemon-reload`；服务默认 `Restart=no`，不设置开机自启，也不会修改系统驱动、SSH 或防火墙。
-- 若目标目录或同名服务已存在，脚本会拒绝覆盖。若中途失败，请先排查日志和残留目录，不要盲目重复运行。
-
-> [!WARNING]
-> **尚未验证的风险提示**：原机上的 H3 环境曾直接复用旧虚拟环境，而本分享包改为从零安装。如果 ARM64 轮子或原生算子在新机器上无法通过干净安装获得，请保留错误并停止部署，不要强行宣称部署成功。
-
-### 第二步：下载模型权重并建立链接
-
-开始前请先确认你已阅读并同意各模型的官方许可协议。本仓库不使用 Git 或 Git LFS 分发权重，需使用官方 `modelscope` SDK 单独拉取：
+成功后可检查（默认服务名）：
 
 ```bash
-# 创建专用的下载环境
+systemctl --user cat ogf-share-zimage.service
+systemctl --user cat ogf-share-h3.service
+```
+
+服务的 Python、WorkingDirectory 和输入输出路径应指向本机配置。工作流使用固定源码中的原生节点，启动参数禁用第三方 custom node 与 API 节点。
+
+### 3.3 确定模型版本、下载并链接
+
+下载前阅读 [模型清单](docs/MODELS.md)、[文件摘要清单](configs/model-files.json) 与模型许可。2026-12-03 已只读查询现有 DGX 的实际模型目录、ModelScope 缓存元数据及下载记录，结果如下：
+
+| 模型      | DGX 使用的模型／组件                                                                                           | 仓库及版本依据 |
+| ------- | ------------------------------------------------------------------------------------------------------ | ------- |
+| Qwen    | `Qwen3-Coder-30B-A3B-Instruct-FP8`，本地配置为 FP8、E4M3、128×128 权重量化块                                        |         |
+| Z-Image | Z-Image-Turbo BF16，含 DiT、Qwen 3 4B 编码器及 VAE                                                            |         |
+| H3      | Ref2VA INT8 ConvRot DiT、Qwen3-VL 32B NVFP4/AWQ 编码器、FP16 视频 VAE、FP32 音频 VAE、Turbo 4-step LoRA v0.1 BF16 |         |
+
+<details>
+<summary>DGX 已记录的文件版本与来源证据</summary>
+
+| H3 文件                                                        | ModelScope 文件 revision                     |
+| ------------------------------------------------------------ | ------------------------------------------ |
+| `minimax_h3_ref2va_pruned_int8_convrot.safetensors`          | `d51b9ec4bf7d7af1ce11bcbbd1a809aadb38011e` |
+| `qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors`               | `160418ce87d04db418a33a0dbe904d5a2d774e3f` |
+| `minimax_h3_video_vae_fp16.safetensors`                      | `76fce18cb387285747955c88756974596c9a5bb8` |
+| `minimax_h3_audio_vae_fp32.safetensors`                      | `dcdcca14e93e72d8cba0b6312771cf0779e85cc1` |
+| `minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors` | `ead3b01917a16b58d8a834d6a0076d70df091c06` |
+
+</details>
+
+
+
+```bash
 python3.12 -m venv .download-venv
 .download-venv/bin/python -m pip install modelscope==1.34.0
 
-# 请将 <..._REPOSITORY_REVISION> 替换为你选定并记录的仓库版本（分支或 Tag）
-# 若上游仅提供 master，需明确知晓并记录其内容可变性；Z-Image 与 H3 仍须通过本包的 SHA256 校验
-.download-venv/bin/python deploy/download_models.py qwen --revision <QWEN_REPOSITORY_REVISION>
-.download-venv/bin/python deploy/download_models.py zimage --revision <ZIMAGE_REPOSITORY_REVISION>
-.download-venv/bin/python deploy/download_models.py h3 --revision <H3_REPOSITORY_REVISION>
+QWEN_REV=master
+ZIMAGE_REV=master
+H3_REV=master
 
-# 将下载好的权重链接到各 ComfyUI 服务的对应目录
+# 每条成功后再执行下一条；master 下载结果仍以冻结文件 SHA 为准
+.download-venv/bin/python deploy/download_models.py qwen --revision "$QWEN_REV"
+.download-venv/bin/python deploy/download_models.py zimage --revision "$ZIMAGE_REV"
+.download-venv/bin/python deploy/download_models.py h3 --revision "$H3_REV"
 .venv/bin/python deploy/setup.py link-models
 ```
 
-**下载注意事项**：
+下载目录包含 `OGF_DOWNLOAD_SOURCE.json`；Z-Image/H3 权重通过软链接进入各自 `ComfyUI/models/<类别>/`。
 
-- 三个模型的上游来源分别为 `Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8`、`Comfy-Org/Z-Image-Turbo` 和 `Comfy-Org/MiniMax-H3`。若仓库名、revision 或文件结构有变动，请对照 [模型说明](docs/MODELS.md) 核查，**禁止擅自更换量化版本**。
-- **Z-Image / H3** 仅下载清单中指定的 8 个文件（H3 锁定使用 INT8 ConvRot DiT、NVFP4/AWQ 编码器、原版 VAE 与 Turbo LoRA，不下载 HQ 等其他变体）。
-- **Qwen** 需下载完整仓库（包含 tokenizer 和 chat template），不能只下载 `.safetensors` 权重文件。
-- **关于 revision 的补充说明**：`configs/model-files.json` 中记录的 H3 revision 是单个文件的历史 revision，不等同于整个仓库的 revision；此外本次整理未能取得原机 Qwen 权重的完整哈希清单，因此在后续“本机登记”步骤中只会计算并记录你当前机器上实际下载的文件哈希，不能据此认为与原机文件逐字节完全一致。
+### 3.4 准备 Qwen、构建工具与浏览器
 
-### 第三步：准备 Qwen 容器、游戏构建工具与验收浏览器
+前置条件：Qwen 完整仓库下载结束，没有同名容器；Docker 权限和网络正常。
 
 ```bash
-# 1. 拉取镜像并创建处于停止状态的 Qwen 容器（暂不启动）
 .venv/bin/python deploy/setup.py create-qwen
-
-# 2. 安装前端游戏构建器与自动化测试脚本的 Node 依赖（仅安装依赖，不运行构建或测试）
 (cd tooling/game-build && npm ci --ignore-scripts)
 (cd tooling/browser-test && npm ci --ignore-scripts)
-
-# 3. 拉取固定版本的 ARM64 浏览器镜像并记录其本机 Image ID
 .venv/bin/python deploy/setup.py browser-image
 ```
 
-**组件说明**：
+逐条确认成功后再继续：
 
-- **Qwen 容器**：沿用 `nvcr.io/nvidia/vllm:26.01-py3` 镜像，启动参数见 `configs/qwen-launch.json`（包含 `max-model-len 16384`、`max-num-seqs 1`、`gpu-memory-utilization 0.5`、`enforce-eager` 等）。首次拉取 NVIDIA NGC 镜像可能需要先在目标机器完成登录认证或接受协议。若拉取失败，请排查认证与网络，不要更换来源不明的镜像。
-- **构建与验收依赖**：锁定使用 Phaser `3.90.0`、esbuild `0.25.12` 以及基于 Playwright `1.64.1` 的 ARM64 浏览器镜像；容器运行需支持非 root、无网络、只读文件系统及现有 Chromium 沙箱策略。
+| 步骤              | 产物和成功标志                                                          | 失败检查                                                 |
+| --------------- | ---------------------------------------------------------------- | ---------------------------------------------------- |
+| `create-qwen`   | 创建停止状态容器 `ogf-share-qwen-16k`，不会加载权重                             | Docker 拉取输出、NGC 访问权限、GPU runtime、同名容器和模型路径；已有容器不自动替换 |
+| 两次 `npm ci`     | 两个工具目录分别安装锁定依赖                                                   | npm 错误、Node 架构和 registry 访问；这不代表构建或玩法检查通过            |
+| `browser-image` | 拉取固定 digest 的 ARM64 镜像，写入 `tooling/browser-test/image-lock.json` | 镜像可获取性及架构；已有锁文件会被该步骤写入，不在运行任务期间重跑                    |
 
-### 第四步：本机环境与身份登记
+Qwen 使用 `nvcr.io/nvidia/vllm:26.01-py3`，启动参数见 [Qwen 配置](configs/qwen-launch.json)：16K 上下文、`max-num-seqs=1`、`gpu-memory-utilization=0.5`、`enforce-eager`。
 
-确认 Qwen 容器处于停止状态、两个 ComfyUI 服务未启动，且权重已下载并链接完毕后，执行本机登记：
+构建依赖锁定 Phaser `3.90.0`、esbuild `0.25.12`；浏览器依赖为 Playwright `1.64.1`。验收容器需要非 root、网络隔离、只读文件系统和有效 Chromium 沙箱。出现权限问题时保留具体错误，不添加 `--no-sandbox` 跳过检查。
+
+创建 Qwen 容器后，可用以下命令检查**容器 GPU 可见性**：
 
 ```bash
+docker run --rm --gpus all --network none --entrypoint nvidia-smi nvcr.io/nvidia/vllm:26.01-py3
+```
+
+预期识别 GB10 且无 GPU 驱动/runtime 错误。若失败，先修复主机容器 GPU 环境。
+
+### 3.5 登记本机文件与配置
+
+前置条件：Qwen 容器停止，两个 ComfyUI 服务未启动，模型和链接齐全；首次任务也要求不存在外部启动的大模型。下面命令只读取状态：
+
+```bash
+docker inspect --format '{{.State.Status}}' ogf-share-qwen-16k
+systemctl --user show ogf-share-zimage.service ogf-share-h3.service -p ActiveState -p MainPID
 .venv/bin/python deploy/setup.py register
 ```
 
-该命令会完成以下核验并生成 `var/deployment-lock.json`：
+预期 Qwen 为 `created` 或 `exited`，两个用户服务无运行进程。
 
-- 检查本机 Qwen 容器的 ID、镜像 ID、启动参数、挂载路径及端口映射是否符合 `16K` 本地部署要求。
-- 核对 ComfyUI 的 Git commit 与工作流文件摘要。
-- 逐个校验 Z-Image 与 H3 共 8 个权重文件的真实字节数与 SHA256。
-- 计算并记录当前机器上 Qwen 权重文件的 SHA256。
+`register` 成功生成 `<paths.data>/deployment-lock.json`，具体边界如下：
 
-> [!NOTE]
-> 计算大文件 SHA256 需要较长时间，请耐心等待。`var/deployment-lock.json` 生成后即锁定了本机环境身份；存在锁文件时脚本会拒绝覆盖，任务运行期间切勿手动删除它。如果日后变更了硬件配置或模型权重，须先停机并显式重新登记。
+| 操作               | 实际含义                                         |
+| ---------------- | -------------------------------------------- |
+| Qwen 状态、上下文和端口检查 | 检查容器未运行、`max-model-len=16384` 和固定端口映射        |
+| Qwen 配置记录        | 保存容器/镜像身份、命令、挂载及重启策略                         |
+| ComfyUI 登记       | 检查源码 commit 和 Python 文件存在，记录计划启动参数与当前工作流 SHA |
+| Z-Image/H3 文件校验  | 核对清单中八个文件的真实大小和 SHA256                       |
+| Qwen 文件登记        | 检查权重/Tokenizer 文件存在并计算本机文件摘要                 |
 
----
-
-## 6. 启动、访问与安全停止
-
-### 启动应用服务
+## 4. 启动、访问与运行周期
 
 ```bash
 .venv/bin/python deploy/app.py start
 .venv/bin/python deploy/app.py status
 ```
 
-`app.py start` 只会启动 `18073`（队列与接口服务）和 `18074`（工作台网关）两个轻量级进程，**不会主动加载大模型**。只有当你真正提交任务后，后台唯一的执行 Worker 才会通过 `ModelManager` 按需拉起对应模型。（无需另外启动 Vite、旧版 8000 API 或 18078 模拟页。）
+启动器创建 18073 队列接口和 18074 工作台两个进程。`status` 中两个应用应为 `alive: true`。再打开 `http://127.0.0.1:18074/` 确认页面可访问；
 
-### 访问工作台
+首次使用不要手动提前启动三个模型。任务执行时由 ModelManager 按需加载、释放及恢复 Qwen。两个应用之一启动失败时，另一个可能仍在运行：先看 `status` 和日志，切勿反复执行 `start` 。
 
-- **本机访问**：在浏览器直接打开 `http://127.0.0.1:18074/`。
-- **远程电脑访问**：本工作台为单机内部原型，**没有公网登录认证**，切勿改成 `0.0.0.0` 对外暴露。请使用 SSH 端口转发从本地电脑访问：
+### 从其他电脑访问
+
+远程电脑执行（将地址替换为实际值）：
 
 ```bash
-ssh -N -L 18074:127.0.0.1:18074 <你的DGX用户名>@<DGX地址>
+ssh -N -o ExitOnForwardFailure=yes -L 18074:127.0.0.1:18074 your-user@your-dgx-address
 ```
 
-建立隧道后，同样在远程电脑浏览器打开 `http://127.0.0.1:18074/`。
+保持隧道终端打开，在**远程电脑**浏览器访问 `http://127.0.0.1:18074/`。如本地 18074 已占用，可将 `-L` 改为 `28074:127.0.0.1:18074` 并访问本地 28074；DGX 服务端口不变。
 
-### 查看日志
+| 操作          | 后台行为                                                                |
+| ----------- | ------------------------------------------------------------------- |
+| 关闭/刷新浏览器    | 不取消任务；应用仍运行时，重新打开恢复进度                                               |
+| SSH 隧道断开    | 页面连接中断，不等同于任务失败；重新建立隧道后读取状态                                         |
+| 退出 DGX 登录会话 | 应用使用独立会话启动，但是否持续运行还受主机登录策略影响；用户模型服务还依赖 systemd 用户会话及 linger，不能无条件保证 |
+| 主机重启或应用崩溃   | 当前没有应用开机自启或崩溃自动重启。重新登录后先检查状态与中断任务；有运行中/未知结果记录时启动器可能拒绝重启，需人工核对       |
 
-- **应用日志与进程记录**：`var/apps.json`、`var/logs/queue.log`、`var/logs/workspace.log`
-- **模型服务日志**：
+ComfyUI 服务使用 `Restart=no`，Qwen 容器使用 `--restart=no`。
+
+### 日志与停止
+
+以下路径使用默认 `paths.data=var`；改过路径时相应替换。服务名和容器名也应与本机配置一致。
 
 ```bash
+tail -n 100 var/logs/queue.log
+tail -n 100 var/logs/workspace.log
 journalctl --user -u ogf-share-zimage.service -n 100 --no-pager
 journalctl --user -u ogf-share-h3.service -n 100 --no-pager
 docker logs --tail 100 ogf-share-qwen-16k
 ```
 
-### 安全停止应用
+无在途任务时可请求停止应用：
 
 ```bash
 .venv/bin/python deploy/app.py stop
+.venv/bin/python deploy/app.py status
 ```
 
-该命令会校验进程 PID 与启动身份；如果当前仍有任务正在执行或处于“结果未知”状态，系统会拒绝停止。此外，`app.py stop` **只关闭 Web 与队列进程，不会强制 kill 模型进程或强行清空资源租约**。如需关闭模型，应先等当前任务自然排空，再由 `ModelManager` 正常卸载。
+停止脚本检查部分活动/未知任务状态，向核实身份的应用 PID 发送 SIGTERM；不会等待确认所有进程退出，需用 `status` 复查。
 
----
+## 5. 工作台使用与首次验收
 
-## 7. 工作台使用步骤
+1. **填写需求**：描述主角、服装、武器、场景、敌人和画风；留空提交会采用输入框示例。
+2. **讨论与确认**：四位 Agent 分五轮使用 Qwen 讨论并汇总。查看系统对模板能力的调整，修改或确认方案。
+3. **图片审核**：逐项审核主角设定图、站立图、敌人参考图、背景；设定图确认包括现有武器。地面、子弹使用模板素材。
+4. **动作审核**：依次生成主角 Run、敌人 Run、主角滞空、Shoot。视频与精灵图/姿势图合审；Idle 使用静态图。Run 更新会使依赖其中间帧的滞空素材需要重新生成与审核。
+5. **组装与验收**：审核通过后真实编译并执行最多十项组合玩法检查；通过后提供绿色试玩按钮和蓝色下载按钮。
+6. **恢复与重置**：页面重新打开恢复当前阶段。重置清理本轮工作区，保留完整流程归档；在途或未知任务会阻止不安全删除。首次部署请逐阶段判断，不用“页面能打开”代替完整验收：
 
-1. **填写需求**：输入主角、服装、武器、场景、敌人与画风描述（输入框自带默认示例，留空提交将采用示例）。
-2. **五轮讨论**：后台依次调用模型完成五轮角色讨论，页面同步展示会议动画与完整发言记录。*（首次加载 Qwen 模型较慢，请耐心等待，勿误以为连接超时。）*
-3. **确认策划方案**：查看并微调讨论汇总后的方案内容，确认系统对游戏机制的映射与规范化结果（属于内部创作确认）。
-4. **图片生成与审核**：依次生成并展示各类图片。主角站立图审核时默认展示原始高分辨率大图，也可切换查看扣底后的透明图。点击 **“确认”** 会记录当前资产收据；若不满意，可在意见框输入修改要求并点击 **“修改调整”**，系统仅重做当前这一项（新版本仍需人工再次确认，不会自动放行）。
-5. **动作视频与精灵图审核**：参考图确认后，依次生产主角跑动、敌人跑动、滞空与射击。每项将视频和最终精灵图/姿势图合并为一个审核单元，逐个确认。注意：一旦更新了主角跑动（Run），依赖它的滞空动作会按新视频的中间帧重新生成并审核。
-6. **质量提示处理**：若系统检测到画面裁切、噪点等可解释的视觉瑕疵，会给出提示由你自行决定是否打回重做；但若出现文件缺失、视频无法解码、SHA 冲突或资源恢复失败等硬性错误，系统会阻断流程，无法跳过。
-7. **组装与自动验收**：全部素材确认后，系统编译打包出独立游戏版本，并启动隔离的 Playwright 浏览器执行真实玩法检查（界面显示排队、进行中、完成或失败，绝不复用历史成功记录充数）。
-8. **试玩与下载**：验收通过后，点击 **绿色按钮** 直接在浏览器中试玩本轮游戏，点击 **蓝色按钮** 下载游戏构建包。
-9. **恢复与重置**：任务进行中刷新或关闭网页不会丢失进度，重新打开即可恢复。点击 **“重置进程”** 会清理本轮工作区素材，但**完整流程归档、模板、模型和占位资源均会保留**；若系统当前存在未结束的写入或未知异常状态，重置会被安全阻断。
 
-> [!TIP]
-> 每个生产条目下方都可以展开 **“提示词”** 查看实际发送并保存的最终提示词（若缺少记录会明确提示，不用示例代替）。另外，即使页面显示了负向提示词，也不代表对应 ComfyUI 工作流一定启用了该节点，实际行为以 `configs/workflows/` 中锁定的工作流为准。
 
-### 7.1 工作台界面示例
+![讨论与方案确认](docs/images/ui_design_confirm.png)
 
-> 以下界面截图采自原 DGX Spark 原型机的实际运行画面；本公开源码包默认将左侧人物立绘与会议动画替换为可自由分发的 MIT 几何占位图形（详见第 2.3 节）。
+![试玩与下载](docs/images/ui_final_delivery.png)
 
-- **Agent 圆桌讨论（对应步骤 2）**：四个角色按顺序发言，右侧实时展示各角色的讨论记录与当前汇总进度。
-  
-  ![Agent 讨论界面](docs/images/ui_meeting.png)
+## 6. 内存调度与能力边界
 
-- **讨论汇总与方案确认（对应步骤 3）**：五轮讨论完成后进入“等待设计确认”，左侧显示各角色最新状态与气泡，右侧提供可编辑的游戏策划方案供人工修改或确认放行。
-  
-  ![Agent 给出讨论方案与等待确认界面](docs/images/ui_design_confirm.png)
+![分段模型加载](docs/images/04_memory_lifecycle.png)
 
-- **试玩验收与最终交付（对应步骤 8）**：全部素材过审并通过真实浏览器玩法门禁后，工作台激活绿色 **“打开本轮试玩”** 与蓝色 **“下载游戏构建包”** 按钮。
-  
-  ![最后游戏交付界面](docs/images/ui_final_delivery.png)
+- **图片**：Qwen 提示词保存后释放 Qwen → Z-Image 生图 → 释放并恢复 Qwen，四类图片按此串行执行。
+- **动作**：Qwen 准备四份提示词 → 释放其他模型 → H3 驻留并串行完成四段视频 → 释放 H3、恢复 Qwen。
+- 系统通过统一租约、进程和端口状态及内存观测确认释放；不要在外部并行启动另一套大模型。
+- 当前运行保护为 `MemAvailable < 4 GiB` 时停止（4,294,967,296 字节）。
+- 本地模型仍可能返回不完整 JSON 或不合格画面。
 
----
+组件关系见 [架构说明](docs/ARCHITECTURE.md)，媒体和组件规格见 [模型说明](docs/MODELS.md)。游戏动画采用 120×120 单格、3×3 九帧图集；Shoot 为单帧姿势图。
 
-## 8. 统一内存下的模型调度与客观边界
+## 7. 排错、备份与待补齐能力
 
-![统一内存下的分段加载策略](docs/images/04_memory_lifecycle.png)
+| 现象                                 | 先检查什么                                             |
+| ---------------------------------- | ------------------------------------------------- |
+| `Failed to connect to bus`         | 当前用户是否有正常 systemd 用户会话；安装用户与运行用户是否一致              |
+| `Service directory already exists` | 环境是否部分安装；核对两套目录及服务文件，不能直接重跑或删除                    |
+| 依赖版本/镜像无法获取                        | 记录包版本、平台、来源与完整错误；当前安装依据不保证公开源仍可重建                 |
+| 模型找不到或 SHA 不符                      | repository revision、文件路径、大小、软链接及所在磁盘；不要用其他量化文件替代  |
+| 网页连接中断                             | `app.py status`、两份应用日志及 SSH 隧道；无需先重启模型            |
+| 首次讨论很慢                             | 页面阶段与 Qwen 日志；连接状态超时不等于整个模型加载/推理超时                |
+| OOM 或可用内存不足                        | 停止提交新任务，查看模型进程、日志与系统 `MemAvailable`；不要降低门槛或清空租约   |
+| 结果未知、重置/重启被阻断                      | 保留任务目录，核对请求是否发送、响应/视频是否落盘、SHA及服务恢复记录；当前没有通用一键恢复工具 |
+| 缺少 H3 节点或算子失败                      | 固定 ComfyUI commit、安装输出、组件文件；不要随意安装同名第三方节点替换       |
+| 浏览器沙箱失败或试玩黑屏                       | 构建日志、玩法报告、控制台及容器权限；不要关闭沙箱绕过                       |
+| 图像白边、身份偏差或动作不自然                    | 查看原始图/视频及实际提示词，提交当前素材修改意见                         |
+| Agent 是几何图形                        | 公开包的默认资源，不是加载失败；按素材说明替换                           |
 
-### 8.1 为什么采用分段独占与“真释放”？
+### 数据与备份
 
-在 128 GB 统一内存（Linux `MemTotal` 实测约 `121.69 GiB`）的 DGX Spark 上，三个模型都是内存大户：Qwen 30B-A3B FP8 在 16K 上下文下的 KV Cache 开销可观；Z-Image 会随分辨率占用显著内存；而 **H3 Ref2VA INT8 光五个组件权重文件就占约 `41.38 GiB`（`44.43 GB`）**，运行峰值还要叠加中间张量与视频/图像处理开销。因此，系统放弃了让大模型长期并发共驻留，改为**“单一大模型独占、按需加载、用完彻底释放”**的串行生命周期：
+运行记录在 `paths.data` 中，包括 `queue/`、`flow-archives/`、`lifecycle/` 和 `logs/`；模型服务还有各自的输入输出目录。备份前先停止新提交、确认任务排空，避免复制到一半的文件。保存本机配置、源码版本、部署锁、完整数据目录及需要保留的服务产物。归档会持续增长，重置不清理归档，应单独规划磁盘容量。
 
-- **图片阶段（逐类切换）**：`Qwen 写词并落盘 → 释放 Qwen → Z-Image 独占生图 → 确认释放并恢复 Qwen`。虽然切换有等待时间，但换来了安全内存余量。
-- **动作阶段（批内复用）**：`Qwen 一次性写完四份动作提示词并校验 → 释放其他模型 → H3 单次驻留并串行生成四段视频 → 释放 H3 并恢复 Qwen`。在同一受控批次内复用 H3 驻留，避免反复冷启动三次的巨大开销。
-- **“真释放”与全局租约**：卸载不是调一次接口就结束，而必须走完“停止接收新请求 → 等待在途归零 → 停止服务 → 确认进程退出且端口关闭 → 观察内存回落”的闭环；全局租约同时绑定模型、阶段、owner、epoch 与 operation ID，防止旧任务越权抢占资源。
-- **严格额度与 `OUTCOME_UNKNOWN`**：每个动作最多只允许调用一次 Qwen 与一次 H3，失败不自动追加额度。若调用中途断开或无法证明执行结果，任务会进入 **状态未知（`OUTCOME_UNKNOWN`）**——此时必须人工核对响应日志、ComfyUI history 与落盘文件，**禁止通过手动清空租约文件或强行重提交来掩盖异常**。
+恢复到另一目录或机器后，容器 ID、路径和文件身份可能改变，不能直接把旧部署锁当作新机登记结果。用户输入、提示词和素材可能包含私有内容，运行数据不应整目录推送到公开仓库。更多说明见 [运维文档](docs/OPERATIONS.md)。
 
-### 8.2 系统的客观能力边界
-
-结合原型开发与实机测试经验，这套系统目前具有以下客观边界，部署与使用时请保持合理预期：
-
-1. **表达自由度大于玩法自由度**：当前聚焦于“固定横版射击模板”的创意换皮与内容生成，还不是能凭空创造任意类型与玩法机制的游戏引擎。
-2. **本地模型稳定性依赖工程约束**：30B 级本地模型仍存在 JSON 格式越界或理解偏差的可能；短槽位输入、Tokenizer 消息结构校验与主机强校验能显著降低失败率，但无法保证零失误。
-3. **模型切换耗时肉眼可见**：图片阶段每类都切换一次模型虽然最稳，但总体耗时较长（未来可探索在图片阶段也采用“先批量写完四份图词再统一出图”的优化，目前尚未实现）。
-4. **机器校验无法替代肉眼审核**：端口存活、权重加载与视频落盘都不等于“角色画得像、动作自然”，视觉一致性仍需人工在工作台逐项把关。
-5. **定位为单机内部原型**：缺乏多租户鉴权与公网防护，远程务必通过 SSH 隧道使用；内部试玩结果也不等同于正式立项或商业发布批准。
-
----
-
-## 9. 常见问题排查
-
-| 现象                        | 原因与处理方式                                                                                                      |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **网页连接中断**                | 先运行 `.venv/bin/python deploy/app.py status` 并查看 `var/logs/` 下的两份应用日志；若远程访问请检查 SSH 隧道是否断开。**不要为了修网页去重启模型服务。** |
-| **首次讨论响应极慢**              | Qwen 为按需启动加载，请观察界面当前阶段与 `docker logs` 输出。后台仅限制网关接口在 3 秒内响应状态，不限制整个模型加载与推理耗时。                                 |
-| **依赖安装失败 / 缺 ARM64 轮子**   | 记录具体版本与完整报错信息，参考 [已知限制](docs/KNOWN_GAPS.md)。请勿擅自更换 PyTorch、ComfyUI commit 或量化版本。                             |
-| **提示缺少 H3 原生节点**          | 检查 ComfyUI 是否精确停留在锁定 commit、依赖是否装全、8 个权重文件与软链接是否齐全。不要随意下载第三方 custom node 凑数。                                 |
-| **可用内存过低或 CUDA OOM**      | 立即停止提交新任务，保留现场日志，检查是否有其他大模型未释放或外部程序占用了内存；不要靠加 Swap 掩盖物理内存不足，也不要放宽内存门禁。                                       |
-| **点击“重置进程”被拒绝**           | 说明当前存在“结果未知”的任务或服务尚未完全恢复。请先依据日志排查异常，**严禁直接手动删除 `queue`、`HALTED.json` 或 `epochs.json`**。                      |
-| **本地 Qwen 输出截断或 JSON 非法** | 按正常失败记录处理；后端输入规范化不会替代响应格式校验，也不会自动脑补残缺 JSON 或无限重试。                                                            |
-| **站立图有白边 / 角色前后不一致**      | 在对应审核步骤查看实际生成图，填写具体意见并提交局部修改即可。提示词符合规范不代表视觉画面必然完美，需人工把关。                                                     |
-| **试玩黑屏或浏览器验收失败**          | 查看本轮产物目录下的 `compile.log`、浏览器验收报告（`browser-report`）及控制台报错；未通过验收的版本不会激活交付链接。                                   |
-| **页面上的 Agent 显示为几何图形**    | 正常现象。本公开包刻意使用可自由分发的几何占位资源，并非原图加载失败。                                                                          |
-
-更多状态说明、异常恢复边界与归档目录细节，请参阅 [运维说明](docs/OPERATIONS.md)。
-
----
-
-## 10. 上传 GitHub 与验收边界声明
-
-### 上传到 GitHub
-
-提交代码前请务必通读 [PUBLISH_CHECKLIST.md](docs/PUBLISH_CHECKLIST.md)。本源码包**尚未替你初始化 Git 仓库或执行提交**，你可以按以下步骤手动审查并推送：
-
-```bash
-git init
-git status --short
-# 务必人工检查待提交清单，确认不包含 configs/local.json、var/、services/、模型权重或任何凭据
-
-git add README.md LICENSE THIRD_PARTY_NOTICES.md .gitignore .gitattributes \
-  backend tooling templates configs assets deploy docs requirements.txt SHA256SUMS
-git diff --cached --stat
-git commit -m "Share DGX Spark OmniGame Factory prototype source"
-git branch -M main
-git remote add origin <你的GitHub仓库URL>
-git push -u origin main
-```
-
-> [!NOTE]
-> 将代码公开至 GitHub 不会自动授予第三方模型权重或外部素材的使用许可。当前清单内的源码文件均无需 Git LFS；如果日后需要新增已获得合法分发授权的大文件，请仅针对具体路径配置 LFS，**严禁将模型权重提交进 Git 或 LFS**。
-
-### 当前验收状态：`SOURCE_PACKAGED_STATIC_REVIEW_ONLY`
-
-本源码包提供完整的文件清单、移植说明、组件来源、许可证边界与 `SHA256SUMS` 校验文件，但**在整理打包期间未执行过依赖安装、服务启动、模型调用、媒体播放、游戏构建或自动化测试**。因此，本包不能被描述为“已在第二台 DGX 上验证通过的可运行发行版”；首次在新机器完成部署时，需由部署者自行跑通并留存真实运行验证结果。
+# 
